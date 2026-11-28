@@ -1,100 +1,76 @@
-# Pre-Specified Statistical & Biomechanical Analysis Plan (Locked Protocol)
+# Pre-Specified Statistical & Biomechanical Analysis Plan (v1.1 – Updated Prior to NTU Execution)
 
-> **Project**: Interpretable Biomechanical Compensation Detection with Causal Individual Baseline Calibration in Post-Stroke Upper-Limb Rehabilitation  
-> **Protocol Version**: v1.0 (Pre-locked prior to External Validation on IRDS Patients and NTU)  
-> **Date**: 2026-11-28
-
----
-
-## 1. Study Objective & Scientific Positioning
-
-- **Primary Protagonist**: Clinically interpretable biomechanical compensation indicators (**trunk forward lean angle**, **axial trunk rotation angle**, and **shoulder elevation**) paired with **causal individual baseline calibration** using only the initial fixed segment of each movement trial.
-- **Comparators**: Classical machine learning models (`RF`, `GBDT`, `MLP`) trained on the same causal biomechanical features; pure skeleton graph neural network (`ST-GCN`); and dual-stream hybrid network (`Dual-Stream Biomech-STGCN`).
-- **Core Research Questions**:
-  1. Can a compensation detection system trained or threshold-tuned **exclusively on scripted compensations from healthy subjects** detect **spontaneous compensations in real post-stroke patients (zero-shot cross-population transfer)**?
-  2. How much does **causal individual baseline calibration** (first 30 frames = 1.0 s of each trial, zero future lookahead) improve frame-level discrimination and event-level clinical alarm performance on post-stroke patients?
-  3. How severely do non-subject-disjoint splits inflate reported accuracy relative to strict subject-disjoint evaluation on real patients?
+> **Working Title**: *Simulated compensation does not transfer to spontaneous compensation after stroke: a leakage-controlled, multi-cohort evaluation of skeleton-based compensation detection*  
+> **Original Lock Commit (Pre-IRDS)**: `721707c32861413b937cb464a0d5de683172283c`  
+> **v1.1 Update Date**: 2026-11-28 (Committed to Git strictly PRIOR to executing NTU External Validation 2)
 
 ---
 
-## 2. Verified Dataset Specifications & Exclusions
+## 1. Study Framing & Core Research Questions
 
-### 2.1 Primary Cohort: Toronto Rehab Stroke Pose (TRSP)
-- **Source**: Deduplicated `data_new/` only (excluding identical duplicate mirror): **19 subjects** (`H01–H10` healthy controls, 115 sequences, 49,910 frames; `P01–P09` post-stroke patients, 34 sequences, 20,935 frames; 30 Hz, 25-joint Kinect v2).
-- **Verified Label Encoding** (confirmed via healthy scripted condition folders):
-  - `1` = No Compensation (`NoComp`)
-  - `2` = Shoulder Elevation (`ShElev`)
-  - `3` = Trunk Rotation (`TrRot`)
-  - `4` = Trunk Forward Lean (`LnFwr`)
-- **Verified Coordinate Isotropy**: Normalized isotropically by shoulder width (`||ShoulderRight - ShoulderLeft|| = 1.000`; dominant-axis relative arm length medians: X=1.007, Y=0.993, Z=1.004), confirming angular metrics in degrees are physically valid.
-- **Patient Positive Distribution**: `P01`, `P06`, and `P07` have 0 compensation frames (serving as pure negative controls for false alarm rate evaluation); `P02, P03, P04, P05, P08, P09` contain spontaneous compensation frames (`ShElev`: 519 frames, `TrRot`: 1,023 frames, `LnFwr`: 290 frames; ~8.8% of total patient frames).
+This is a leakage-controlled, multi-cohort **evaluation study** examining whether compensation detectors developed or threshold-tuned on healthy volunteers' scripted demonstrations generalize to spontaneous compensations in post-stroke patients.
 
-### 2.2 External Validation Cohort 1 (Locked One-Shot Test): IntelliRehabDS (IRDS)
-- **Source**: `Simplified/` folder only (25-joint Kinect v2 3D coordinates).
-- **Mandatory Exclusions** (per Miron et al., *Data* 2021 & Zenodo record `4610859`):
-  - Exclude **Subject `217`** (recording interrupted mid-session; 61 samples excluded).
-  - Exclude **`CorrectLabel = 3`** (12 unconfirmed samples excluded).
-- **Cohort Definition**:
-  - **Patients (`201–216`, excluding `217`)**: **15 patients**, **1,110 valid repetitions** (`Correct = 596`, `Incorrect = 514`).
-  - **Healthy controls (`101–107`, `301–307`)**: 14 subjects, 1,406 repetitions (only 7 errors) — used **strictly for descriptive comparison**, NEVER pooled with patients when reporting main discrimination AUC/F1.
-- **Posture Reporting**: Descriptive subgroup tables only (wheelchair $n=5$ patients after excluding `217`, stand-frame $n=1$ patient; no causal claims regarding posture domain shift).
-
-### 2.3 External Validation Cohort 2 (Pending Download): NTU Stroke Kinematic Dataset
-- **Source**: Jatesiktat et al., Zenodo `6075092` (14 stroke patients + healthy controls).
-- **Planned Analysis** (executed once after locking TRSP parameters): Compare compensation time proportion between stroke patients and healthy controls, and evaluate Spearman correlation with Fugl-Meyer scores.
+1. **Primary Endpoint (TRSP Zero-Shot Transfer)**: Do interpretable biomechanical indicators (uncalibrated or with causal initial-segment baseline calibration) and comparator ML/DL models (`RF`, `GBDT`, `MLP`, `ST-GCN`, `Dual-Stream`), trained/tuned strictly on healthy controls (`H01–H10`), achieve clinically acceptable frame- and event-level detection on real post-stroke patients (`P01–P09`)?
+2. **Secondary Analysis 1 (TRSP Patient-Only 9-Fold LOSO)**: What is subject-disjoint performance when supervised models are trained solely on patients (`P01–P09`), reported as both **pooled** and **median per-patient** AUC plus individual patient breakdowns?
+3. **Secondary Analysis 2 (Leakage Audit)**: How much do non-subject-disjoint splits inflate performance on real patients (TRSP 9 patients; IRDS 15 patients in Supplementary)?
+4. **External Validation 1 (IRDS 15 Patients, Locked Commit `721707c`)**: Do locked TRSP biomechanical indicators distinguish patient-level correct vs. incorrect rehabilitation movements without retuning?
+5. **External Validation 2 (NTU Zenodo `6075092`, Locked in v1.1 Below)**: Do threshold-free causal-baseline-calibrated kinematic excursions (`02Kinect+IMU`) differ between chronic stroke survivors ($n=14$) and healthy controls (`pureNormal`, $n=12$)?
 
 ---
 
-## 3. Pre-Specified Biomechanical Indicators & Causal Baseline Calibration
+## 2. Pre-Specified Metric Definitions (Refined in v1.1)
 
-All indicators are computed strictly causally at frame $t$ (no future frames used):
+All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`; IRDS 15 patients excluding `217`).
 
-1. **Trunk Forward Lean ($\theta_{\text{LnFwr}}(t)$, degrees)**:
-   Sagittal inclination of trunk vector $\mathbf{v}_{\text{trunk}}(t) = \mathbf{p}_{\text{SpineShoulder}}(t) - \mathbf{p}_{\text{SpineBase}}(t)$ relative to vertical $Y$-axis, signed so forward flexion increases positively (sign verified strictly on healthy controls `H01–H10`).
-2. **Axial Trunk Rotation ($\theta_{\text{TrRot}}(t)$, degrees)**:
-   Horizontal-plane ($X$–$Z$) angular twist between the shoulder axis ($\mathbf{p}_{\text{ShoulderRight}} - \mathbf{p}_{\text{ShoulderLeft}}$) and pelvic/hip axis ($\mathbf{p}_{\text{HipRight}} - \mathbf{p}_{\text{HipLeft}}$).
-3. **Shoulder Elevation ($h_{\text{ShElev}}(t)$, torso-scaled units)**:
-   Vertical elevation of shoulders relative to `SpineShoulder` and bilateral vertical shoulder height asymmetry (`ShoulderLeft.y - ShoulderRight.y`).
-
-### Causal Personal Baseline Calibration Rule (Locked)
-- **Baseline Window**: Fixed initial **$K = 30$ frames (1.0 s at 30 Hz)** of each sequence (strictly causal; zero future lookahead; no trial-wide min/max percentiles).
-- **Calibrated Indicator**:
-  - $\Delta\theta_{\text{LnFwr}}(t) = \theta_{\text{LnFwr}}(t) - \text{median}_{u \in [0, K)} \theta_{\text{LnFwr}}(u)$
-  - $\Delta\theta_{\text{TrRot}}(t) = \left|\theta_{\text{TrRot}}(t) - \text{median}_{u \in [0, K)} \theta_{\text{TrRot}}(u)\right|$
-  - $\Delta h_{\text{ShElev}}(t) = \max\left(\Delta y_{\text{ShL}}(t), \Delta y_{\text{ShR}}(t), \left|\Delta(y_{\text{ShL}} - y_{\text{ShR}})(t)\right|\right)$ (also retaining signed left/right channels for ML comparators).
-- **ML/DL Comparator Causal Buffer**: All frame-level comparator models receive strictly backward-looking causal context `[t - 14, t]` (0.5 s) so no comparator has unfair future lookahead.
+- **Frame-level**: ROC-AUC, PR-AUC, F1, Sensitivity, Specificity.
+- **Event-level** (pre-specified `min_event_frames = 10` [0.33 s at 30 Hz], sensitivity `15` [0.50 s]; strictly causal alarm debounce `min_alarm_frames = 5` [0.17 s]):
+  - **Event Detection Rate**: Proportion of ground-truth compensation events overlapped by $\ge 1$ alarm frame.
+  - **Pre-Active Event Proportion (`PreActive_pct`)**: Proportion of detected events where the alarm was **already active at event onset** (`alarm[ev_s] == True`).
+  - **Post-Onset Detection Latency (s)**: Median time from event onset to first alarm computed **strictly over newly triggered alarms** (`alarm[ev_s] == False` and alarm activates during `[ev_s + 1, ev_e)`). Pre-active events are excluded from latency so continuous alarms cannot artificially yield `0.00 s` latency.
+  - **False Alarms per Minute (`FA/min`)**: Distinct alarm episodes occurring entirely within `NoComp` frames divided by total `NoComp` minutes.
+  - **NoComp Alarm Time Proportion (`NoComp_Alarm_Time_pct`)**: Percentage of all `NoComp` frames during which the alarm is active (`100 × mean(alarm[NoComp])`), preventing continuous-alarm policies from appearing low-FA.
+  - **Trivial Reference Baselines**: `Always-Alarm` and `Never-Alarm` reported alongside all methods.
+- **Inference & Sample-Size Discipline**:
+  - Every row reports **effective positive patients / total events** (`ShElev`: 3 patients / 24 events; `TrRot`: 5 patients / 38 events; `LnFwr`: **2 patients** / 11 events).
+  - Because `LnFwr` has only **2 positive patients (`P05`, `P08`)**, `LnFwr` is reported **descriptively per patient without Bootstrap CI** or inferential claims.
+  - Because `ShElev` has only **3 positive patients (`P02`, `P03`, `P08`)**, Bootstrap CIs are explicitly flagged as **exploratory**.
+  - On IRDS, **sample-level $p$-values are excluded** (non-independent repeated trials per patient); inference uses strictly **subject-clustered Bootstrap 95% CI ($B=1,000$)** and **patient-level paired Wilcoxon test** ($n=15$ independent patients).
 
 ---
 
-## 4. Pre-Specified Analysis Hierarchy & Evaluation Metrics
+## 3. Pre-Specified Protocol for External Validation 2: NTU Dataset (`Zenodo 6075092`, Locked Prior to Execution)
 
-### 4.1 Analysis Hierarchy
-| Tier | Analysis | Train / Tune Set | Test Evaluation Set |
+- **System Selection**: Strictly **`02Kinect+IMU`** (verified on healthy `pureNormal` that `01KinectAlone` and `03Marker-based` contain zero-valued `trunkFrontalTilt` channels).
+- **Groups**:
+  - **Stroke Patients**: All 14 stroke survivors in `unhealthy/` (`CMT, CST, JSH, KKT, LKL, LSL, NAH, NAV, NHC, NRH, QSL, SGH, STV, TKB`; all right-arm affected).
+  - **Healthy Controls**: All 12 healthy subjects in **`pureNormal/` ONLY** (`AL, AR, ED, JK, JX, JY, LP, MJ, NT, PG, SS, YC`; strictly excluding `mixAbnormal/`).
+- **Tasks**: All 4 standardized repetitive upper-limb tasks (`comb`, `pour`, `rect`, `tab`).
+- **Causal Personal Baseline**: Fixed initial **30 frames = 1.0 s** (verified `02Kinect+IMU` sampling rate = 30.0 Hz from `kTime` ms timestamps).
+- **Locked Threshold-Free Indicator Mapping** (avoiding unit/algorithm mismatch with TRSP thresholds):
+  - **Trunk Forward Lean**: `trunkFrontalTilt` (degrees) → per-trial 95th percentile of `|x(t) - median(x[0:30])|`.
+  - **Axial Trunk Rotation**: `trunkOrientationY` (degrees) → per-trial 95th percentile of `|x(t) - median(x[0:30])|`.
+  - **Shoulder Elevation (affected right arm)**: `rightSide.preShoulderUp` (degrees) → per-trial 95th percentile of `|x(t) - median(x[0:30])|` (and signed positive lift `p95(x(t) - median(x[0:30]))` as planned secondary check).
+- **Subject-Level Aggregation & Statistical Summary**:
+  - Compute per-subject median across all trials (overall across 4 tasks, plus per-task breakdown).
+  - Compare 14 stroke patients vs. 12 healthy controls via **Cliff's delta ($\delta$)** with **Subject-Clustered Bootstrap 95% CI ($B=2,000$)** and exact two-sided Mann–Whitney $U$ test at the **subject level ($N=26$ independent subjects)**, plus complete per-subject listing of all 26 participants.
+- **FMA Correlation**: Deferred — verified that `FeatureExport_pb2.py` contains only `subjectName`, `recordName`, and frame-level kinematics with **no per-subject FMA score field** (README reports only cohort range 19–41/42).
+
+---
+
+## 4. Post-Hoc / Exploratory Analyses (Explicitly Separated from Primary Endpoints)
+
+The following analyses were added after inspecting Round-1 TRSP results and are explicitly labeled **post hoc / exploratory**:
+1. **Amplitude Distribution Comparison**: Relative-to-baseline excursion distributions (in degrees or shoulder-width units) comparing (a) Healthy Scripted Compensation frames, (b) Stroke Patient Spontaneous Compensation frames, and (c) Stroke Patient NoComp frames, with healthy-tuned thresholds overlaid.
+2. **Threshold–Alarm-Time Tradeoff Curves**: Sweeping operating thresholds across `ShElev`, `TrRot`, and `LnFwr` to map Event Detection Rate against `NoComp_Alarm_Time_pct` (strictly descriptive; NOT used to retune thresholds).
+
+---
+
+## 5. Protocol Deviations Log (Transparent Audit Trail)
+
+| ID | Date | Deviation from v1.0 (`721707c`) | Reason & Handling |
 | :--- | :--- | :--- | :--- |
-| **Primary Endpoint** | Zero-Shot Healthy-to-Patient Transfer (TRSP) | Healthy `H01–H10` ONLY | **Patients `P01–P09` ONLY** (all 20,935 frames & all events) |
-| **Secondary Analysis 1** | Patient-Only LOSO (TRSP, 9-fold) | 8 Patients | Held-out 1 Patient (**pool all 9 folds' predictions before global metric calculation**, plus per-patient table `P01–P09`) |
-| **Secondary Analysis 2** | Leakage Audit | Random frame split vs Subject-disjoint split | TRSP Patients (`P01–P09`) & IRDS Patients (`N=15`) |
-| **External Validation 1** | Locked One-Shot Test (IRDS) | Locked TRSP definitions / thresholds | **IRDS Patients ONLY ($N=15$, 1,110 reps)** |
-| **External Validation 2** | Locked One-Shot Test (NTU) | Locked TRSP definitions / thresholds | NTU Stroke Patients ($N=14$) vs Healthy |
-
-### 4.2 Frame-Level & Event-Level Metrics (Strictly on Patient Data)
-- **Frame-Level**: Per-class (`ShElev`, `TrRot`, `LnFwr`, `AnyComp`) ROC-AUC, PR-AUC, F1, Sensitivity, Specificity.
-- **Event-Level Definitions (Locked)**:
-  - **Ground-Truth Compensation Event**: Contiguous segment of identical compensation class label (`2`, `3`, or `4`) with duration $\ge \mathbf{10\text{ frames}}$ ($\approx 0.33\text{ s}$). Sensitivity analysis also reported at $\ge \mathbf{15\text{ frames}}$ ($0.50\text{ s}$).
-  - **Causal Alarm Event**: Contiguous predicted positive segment lasting $\ge \mathbf{5\text{ frames}}$ ($\approx 0.17\text{ s}$, causal debounce to suppress single-frame jitter).
-  - **Operating Threshold Selection**: Tuned **strictly on healthy subjects (`H01–H10`)** via subject-disjoint CV targeting balanced sensitivity/specificity (Youden's $J$ on healthy) — NEVER tuned on patient outcomes.
-  - **Event Detection Rate (Event Recall)**: Proportion of ground-truth compensation events overlapped by $\ge 1$ alarm frame.
-  - **False Alarms per Minute (FA/min)**: Number of distinct alarm episodes occurring entirely within `NoComp` frames divided by total `NoComp` duration in minutes.
-  - **Detection Latency (s)**: Median time from true event onset to first overlapping alarm frame among detected events.
-- **Statistical Inference**:
-  - **Subject-Clustered Bootstrap 95% CI** ($B = 1,000$ resamples of **subjects** with replacement; never frame-level bootstrap).
-  - **Per-Patient Reporting**: Every main table is accompanied by individual results for all 9 TRSP patients (`P01–P09`) and all 15 IRDS patients.
-  - **Removed Analyses**: Decision Curve Analysis (DCA), posture fairness/domain-shift causal claims, unverified ECE targets, and "Home-Based" title phrasing are explicitly excluded.
-
----
-
-## 5. Pre-Registration Locking Policy
-
-1. Complete all TRSP primary, LOSO, and leakage analyses and freeze all indicator formulas, baseline duration ($K=30$), event definitions ($\ge 10$ frames, debounce $\ge 5$ frames), operating thresholds, and model hyperparameters.
-2. Commit `ANALYSIS_PLAN.md` and locked source code to Git and record the exact commit SHA.
-3. Run External Validation 1 (IRDS 15 patients) and External Validation 2 (NTU) **strictly once** using the locked commit without backward tuning.
+| **D1** | 2026-11-28 | IRDS baseline window set to **15 frames (0.5 s)** vs. TRSP **30 frames (1.0 s)** | IRDS contains short single repetitions (~50–60 frames total); 30 frames would consume >50% of the movement. Documented explicitly as a protocol deviation. |
+| **D2** | 2026-11-28 | `TrLat_p95` and `ShAsym_p95` evaluated alongside locked 3 indicators on IRDS | TRSP has no lateral-lean ground-truth class; these two indicators are labeled **exploratory** on IRDS. |
+| **D3** | 2026-11-28 | IRDS internal 15-patient LOSO / GroupKFold model comparison moved from External Validation 1 to **Supplementary Material** | Re-training classifiers on IRDS is internal cross-validation rather than external validation (and overlaps with Zhu et al., *Front Med* 2026); External Validation 1 retains only locked zero-shot indicators. |
+| **D4** | 2026-11-28 | NTU FMA correlation deferred; NTU switched to threshold-free known-groups comparison on `02Kinect+IMU` | Verified `FeatureExport_pb2.py` lacks FMA scores; NTU shoulder elevation is in degrees (Kinect+IMU fusion) rather than TRSP normalized distance units, making direct TRSP threshold transfer physically invalid. Locked in v1.1 prior to running NTU. |
+| **D5** | 2026-11-28 | Added `PreActive_pct`, post-onset-only latency, `NoComp_Alarm_Time_pct`, `Always/Never-Alarm` baselines, median per-patient LOSO AUC; removed sample-level IRDS MWU $p$-values | Implemented per Round-2 methodological review to eliminate continuous-alarm latency/FA artifacts, clarify LOSO pooling/sign effects, and ensure subject-level statistical independence. |

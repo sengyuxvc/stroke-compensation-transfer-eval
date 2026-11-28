@@ -1,25 +1,24 @@
 """Frame-level and event-level compensation metrics with subject-clustered Bootstrap 95% CI.
 
-Strictly adheres to ANALYSIS_PLAN.md:
-- Computes frame-level AUC, PR-AUC, F1, Sensitivity, Specificity strictly on patient frames.
-- Computes event-level Detection Rate, False Alarms per Minute (FA/min), and Detection Latency (s)
-  using pre-specified minimum event duration (default 10 frames = 0.33s, sensitivity 15 frames = 0.50s)
-  and causal alarm debounce (5 frames = 0.17s).
-- Computes 95% CI by resampling SUBJECTS with replacement (never frames/windows).
-- Outputs individual per-patient metrics (P01-P09).
+Refined per Round-2 methodological review (ANALYSIS_PLAN.md v1.1):
+- Separates Pre-Active Events (alarm already ON at event onset) from Post-Onset Detection Latency
+  so continuous alarms cannot artificially report 0.00 s latency.
+- Adds `NoComp_Alarm_Time_pct`: exact percentage of NoComp duration spent under false alarm.
+- Computes both pooled metrics and median per-patient AUC across positive patients.
+- Supports Always-Alarm and Never-Alarm trivial reference baselines.
+- Resamples strictly by SUBJECT in Bootstrap 95% CI (never by frame/window).
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Callable, Dict, List, Tuple
+from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, recall_score, roc_auc_score
 
 
 def extract_contiguous_runs(binary_mask: np.ndarray, min_len: int) -> List[Tuple[int, int]]:
-    """Return list of [start, end) frame intervals where binary_mask==True for >= min_len frames."""
+    """Return [start, end) intervals where binary_mask==True for >= min_len consecutive frames."""
     mask = np.asarray(binary_mask, dtype=bool)
     runs: List[Tuple[int, int]] = []
     n = len(mask)
@@ -38,8 +37,7 @@ def extract_contiguous_runs(binary_mask: np.ndarray, min_len: int) -> List[Tuple
 
 
 def apply_causal_debounce(binary_pred: np.ndarray, min_alarm_frames: int = 5) -> np.ndarray:
-    """Strictly causal alarm debounce: alarm activates at frame t iff the last `min_alarm_frames`
-    consecutive frames [t - min_alarm_frames + 1, ..., t] are all positive (zero future lookahead)."""
+    """Strictly causal alarm debounce: alarm activates at frame t iff [t-k+1, ..., t] are all positive."""
     pred = np.asarray(binary_pred, dtype=np.int32)
     if min_alarm_frames <= 1:
         return pred.astype(bool)
@@ -54,8 +52,7 @@ def tune_threshold_on_healthy(
     scores_h: np.ndarray,
     subjects_h: np.ndarray,
 ) -> float:
-    """Tune binary operating threshold strictly on healthy controls (H01-H10) via Youden's J
-    averaged across quantile candidates (never touching patient data)."""
+    """Tune binary threshold strictly on healthy controls (H01-H10) via Youden's J."""
     y_bin = np.asarray(y_true_h, dtype=int)
     s = np.asarray(scores_h, dtype=np.float64)
     cands = np.unique(np.quantile(s, np.linspace(0.05, 0.98, 120)))
@@ -84,33 +81,42 @@ def compute_sequence_event_stats(
     min_alarm_frames: int = 5,
     fps: float = 30.0,
 ) -> Dict[str, object]:
-    """Compute event detection counts, false alarms during NoComp, and latencies for one sequence."""
+    """Compute event detection, pre-active alarm proportion, post-onset latency, FA/min, and NoComp alarm time."""
     true_events = extract_contiguous_runs(y_bin_seq == 1, min_len=min_event_frames)
     alarm_signal = apply_causal_debounce(pred_bin_seq, min_alarm_frames=min_alarm_frames)
     alarm_runs = extract_contiguous_runs(alarm_signal, min_len=1)
 
     detected = 0
-    latencies_sec: List[float] = []
+    pre_active = 0
+    post_onset_latencies_sec: List[float] = []
     for ev_s, ev_e in true_events:
-        # Check if any alarm frame falls inside [ev_s, ev_e)
         alarm_idx = np.where(alarm_signal[ev_s:ev_e])[0]
         if len(alarm_idx) > 0:
             detected += 1
-            latencies_sec.append(float(alarm_idx[0] / fps))
+            if bool(alarm_signal[ev_s]):
+                # Alarm was already active before/at event onset -> do NOT count as 0.00s latency!
+                pre_active += 1
+            else:
+                post_onset_latencies_sec.append(float(alarm_idx[0] / fps))
 
-    # False alarm episodes: alarm runs occurring entirely within NoComp frames
     false_alarms = 0
     for al_s, al_e in alarm_runs:
         if np.all(nocomp_mask_seq[al_s:al_e]):
             false_alarms += 1
 
-    nocomp_minutes = float(np.sum(nocomp_mask_seq) / (fps * 60.0))
+    nocomp_frames = int(np.sum(nocomp_mask_seq))
+    nocomp_alarm_frames = int(np.sum(alarm_signal & nocomp_mask_seq))
+    nocomp_minutes = float(nocomp_frames / (fps * 60.0))
+
     return {
         "n_events": len(true_events),
         "n_detected": detected,
+        "n_pre_active": pre_active,
         "false_alarms": false_alarms,
+        "nocomp_frames": nocomp_frames,
+        "nocomp_alarm_frames": nocomp_alarm_frames,
         "nocomp_minutes": nocomp_minutes,
-        "latencies_sec": latencies_sec,
+        "post_onset_latencies_sec": post_onset_latencies_sec,
     }
 
 
@@ -121,29 +127,42 @@ def evaluate_frame_and_event_pooled(
     min_event_frames: int = 10,
     min_alarm_frames: int = 5,
     fps: float = 30.0,
+    override_pred_mode: str | None = None,
 ) -> Dict[str, float]:
-    """Compute pooled frame-level and event-level metrics over a list of patient sequence dicts.
+    """Compute pooled frame-level and refined event-level metrics over patient sequence dicts.
 
-    Each element in `seq_records` must contain:
-      - 'subject': str
-      - 'y_true': np.ndarray (T,) in {0,1,2,3}
-      - 'score': np.ndarray (T,) continuous risk score for `target_class`
-        (if target_class == -1, evaluates AnyComp: y_true > 0)
+    Args:
+        override_pred_mode: Optional "always_alarm" or "never_alarm" for trivial reference baselines.
     """
     y_all, s_all, p_all = [], [], []
-    tot_ev, tot_det, tot_fa, tot_nc_min = 0, 0, 0, 0.0
-    all_lats: List[float] = []
+    tot_ev, tot_det, tot_pre, tot_fa = 0, 0, 0, 0
+    tot_nc_frames, tot_nc_al_frames = 0, 0
+    tot_nc_min = 0.0
+    all_post_lats: List[float] = []
+
+    by_subj_ys: Dict[str, Tuple[List[np.ndarray], List[np.ndarray]]] = {}
 
     for rec in seq_records:
         y_seq = rec["y_true"]
         s_seq = rec["score"]
         y_bin = (y_seq > 0).astype(int) if target_class == -1 else (y_seq == target_class).astype(int)
-        pred_bin = (s_seq >= threshold).astype(int)
+        if override_pred_mode == "always_alarm":
+            pred_bin = np.ones_like(y_bin)
+        elif override_pred_mode == "never_alarm":
+            pred_bin = np.zeros_like(y_bin)
+        else:
+            pred_bin = (s_seq >= threshold).astype(int)
         nocomp_mask = y_seq == 0
 
         y_all.append(y_bin)
         s_all.append(s_seq)
         p_all.append(pred_bin)
+
+        subj = rec["subject"]
+        if subj not in by_subj_ys:
+            by_subj_ys[subj] = ([], [])
+        by_subj_ys[subj][0].append(y_bin)
+        by_subj_ys[subj][1].append(s_seq)
 
         ev = compute_sequence_event_stats(
             y_bin, pred_bin, nocomp_mask,
@@ -153,34 +172,61 @@ def evaluate_frame_and_event_pooled(
         )
         tot_ev += ev["n_events"]
         tot_det += ev["n_detected"]
+        tot_pre += ev["n_pre_active"]
         tot_fa += ev["false_alarms"]
+        tot_nc_frames += ev["nocomp_frames"]
+        tot_nc_al_frames += ev["nocomp_alarm_frames"]
         tot_nc_min += ev["nocomp_minutes"]
-        all_lats.extend(ev["latencies_sec"])
+        all_post_lats.extend(ev["post_onset_latencies_sec"])
 
     y_cat = np.concatenate(y_all)
     s_cat = np.concatenate(s_all)
     p_cat = np.concatenate(p_all)
 
+    # Per-patient median AUC across patients who actually have positive frames
+    per_pat_aucs = []
+    pos_patients = 0
+    for subj, (yl, sl) in by_subj_ys.items():
+        yc = np.concatenate(yl)
+        sc = np.concatenate(sl)
+        if np.any(yc == 1):
+            pos_patients += 1
+            if np.any(yc == 0) and override_pred_mode is None:
+                per_pat_aucs.append(float(roc_auc_score(yc, sc)))
+
     has_both = len(np.unique(y_cat)) == 2
-    auc = float(roc_auc_score(y_cat, s_cat)) if has_both else float("nan")
-    pr_auc = float(average_precision_score(y_cat, s_cat)) if has_both else float("nan")
+    if override_pred_mode is not None:
+        auc = 0.5
+        pr_auc = float(np.mean(y_cat))
+        med_pat_auc = 0.5
+    else:
+        auc = float(roc_auc_score(y_cat, s_cat)) if has_both else float("nan")
+        pr_auc = float(average_precision_score(y_cat, s_cat)) if has_both else float("nan")
+        med_pat_auc = float(np.median(per_pat_aucs)) if len(per_pat_aucs) > 0 else float("nan")
+
     f1 = float(f1_score(y_cat, p_cat, zero_division=0)) if np.any(y_cat == 1) else float("nan")
     sens = float(recall_score(y_cat, p_cat, zero_division=0)) if np.any(y_cat == 1) else float("nan")
     spec = float(np.mean(p_cat[y_cat == 0] == 0)) if np.any(y_cat == 0) else float("nan")
     ev_rate = float(tot_det / tot_ev) if tot_ev > 0 else float("nan")
+    pre_active_pct = float(100.0 * tot_pre / tot_det) if tot_det > 0 else float("nan")
     fa_per_min = float(tot_fa / tot_nc_min) if tot_nc_min > 1e-6 else float("nan")
-    med_lat = float(np.median(all_lats)) if len(all_lats) > 0 else float("nan")
+    nc_alarm_pct = float(100.0 * tot_nc_al_frames / tot_nc_frames) if tot_nc_frames > 0 else float("nan")
+    med_post_lat = float(np.median(all_post_lats)) if len(all_post_lats) > 0 else float("nan")
 
     return {
+        "Pos_Patients": float(pos_patients),
         "Frame_AUC": auc,
+        "Median_Pat_AUC": med_pat_auc,
         "Frame_PRAUC": pr_auc,
         "Frame_F1": f1,
         "Frame_Sens": sens,
         "Frame_Spec": spec,
         "Events_N": float(tot_ev),
         "Event_DetRate": ev_rate,
+        "PreActive_pct": pre_active_pct,
+        "PostOnset_Latency_s": med_post_lat,
         "FA_per_min": fa_per_min,
-        "Median_Latency_s": med_lat,
+        "NoComp_Alarm_Time_pct": nc_alarm_pct,
     }
 
 
@@ -240,7 +286,7 @@ def paired_subject_bootstrap_delta(
     n_boot: int = 1000,
     seed: int = 42,
 ) -> Dict[str, Tuple[float, float, float]]:
-    """Paired subject-clustered bootstrap CI for (B - A), e.g., Calibrated minus Uncalibrated."""
+    """Paired subject-clustered bootstrap CI for (B - A)."""
     pt_a = evaluate_frame_and_event_pooled(recs_a, target_class, th_a, min_event_frames, min_alarm_frames)
     pt_b = evaluate_frame_and_event_pooled(recs_b, target_class, th_b, min_event_frames, min_alarm_frames)
 
