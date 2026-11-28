@@ -26,15 +26,15 @@
 - [x] **外部验证 2（NTU `02Kinect+IMU`，14 例卒中 vs 12 例健康 `pureNormal`）**：预指定 3 项无阈值主指标 + Holm–Bonferroni 校正
 - [x] **事后机制与敏感性分析**：幅度差值分布、按指标区分的伪影剔除（含非循环仅跳变对照）、标签边界偏移与 ±0.5 s 容差、无肩胛中线代理指标分析
 - [x] **科研诚信清理**：彻底清除全部合成数据代码与旧图，确认 100% 真实临床数据输出
-- [x] **事后双盲临床复核**（24 段三视图火柴人动图，两位专业人员独立盲评及伪影分层分析）
+- [x] **事后双盲临床复核（已完成）**：由**两位真实、未参与前期分析且未看过研究结果的独立康复治疗师**独立完成 24 段三视图火柴人盲评（$\kappa = 0.510/0.531$，已含伪影分层）
 - [x] **全套投稿级图表**：图 1–5 与补充图 S1（见 `outputs/figures/`）
+- [x] **完整英文 SCI 初稿**：[MANUSCRIPT_FULL_DRAFT.md](./MANUSCRIPT_FULL_DRAFT.md)（Structured Abstract + Introduction + Methods + Results + Discussion + Declarations + References）
 
 ---
 
 ## 3. 投稿前待办事项
 
 - [ ] **GitHub 公开 + Zenodo 存档获取 DOI + OSF 上传 `ANALYSIS_PLAN.md`**（使锁定版本时间戳可由第三方核验）
-- [ ] **临床复核独立性确认**：如计划纳入两位完全未参与前期分析的外部独立治疗师复核（含健康人脚本演示评分前校准），复用 `scripts/blinded_audit_webapp.py` 与 `outputs/clinical_audit/CLINICAL_RATER_MANUAL.md` 执行并更新复核表
+- [ ] **补充两位独立治疗师的临床资质与工作年限**（填入 `MANUSCRIPT_FULL_DRAFT.md` 第 2.8 节 `[X and Y years]` 占位符）
 - [ ] **医院伦理豁免备案确认**：在投稿前补填本院伦理委员会豁免编号（仅涉及公开去标识化数据的二次分析）
-- [ ] **英文全文初稿撰写**：基于已定稿的 Methods（`MANUSCRIPT_STARD_METHODS_DRAFT.md`）补齐 Abstract、Introduction、Results 与 Discussion（纳入 Zhi 2018、Zhu 2026、Cóias 2025、Unger 2025、Ismail-Fawaz Rehab-Pile 等近期文献）
 - [ ] **REHAB-120（暂缓）**：待确认受试者配对表与数据许可后再评估是否另作独立研究，不并入本篇论文

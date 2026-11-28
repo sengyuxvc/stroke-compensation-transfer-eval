@@ -321,6 +321,7 @@ def main() -> None:
     print(qsl_ses[["Subject", "Task", "n_frames", "LnFwr_abs_p95_deg", "TrRot_abs_p95_deg", "ShElev_abs_p95_deg"]].to_string(index=False))
 
     verified_numbers = {
+        "software_versions_verbatim_stdout": f"{torch.__version__} {np.__version__} {scipy.__version__} {sklearn.__version__} {pd.__version__} {matplotlib.__version__} {google.protobuf.__version__}",
         "software_versions": {
             "Python": sys.version.split()[0],
             "NumPy": np.__version__,
@@ -331,6 +332,7 @@ def main() -> None:
             "Matplotlib": matplotlib.__version__,
             "protobuf": google.protobuf.__version__,
         },
+        "locked_721707c_threshold_rule": "Youden's J maximization over 120 quantile candidates strictly on H01-H10 (verified in git show 721707c:src/evaluation/event_metrics.py)",
         "trsp_patient_counts": {
             "n_patients": len({s.subject for s in p_seqs}),
             "n_sequences": len(p_seqs),
@@ -430,8 +432,7 @@ def main() -> None:
     axA.grid(axis="y", alpha=0.25)
 
     # Panel B: Operating Space (Event Detection Rate vs NoComp Alarm Time %)
-    axB.axvspan(0, 5, ymin=0.80 / 1.06, ymax=1.0 / 1.06, color="#DCFCE7", alpha=0.55, zorder=0)
-    axB.text(2.5, 0.90, "Ideal\nzone", fontsize=7.5, color="#166534", ha="center", va="center", fontweight="bold")
+    # (No arbitrary "Ideal zone" drawn; annotate ST-GCN LnFwr n=2 point transparently)
     for mi, (m_full, m_short, col, _) in enumerate(methods):
         for c in cls_order:
             sub = trsp_df[(trsp_df["Method"] == m_full) & (trsp_df["Class"] == c)]
@@ -447,6 +448,17 @@ def main() -> None:
                 linewidths=0.6,
                 zorder=4,
             )
+            if m_short == "ST-GCN Only" and c == "LnFwr":
+                axB.annotate(
+                    "ST-GCN LnFwr\n(n=2 pts, 11 ev;\nF1=0.228)",
+                    xy=(nc_pct, det),
+                    xytext=(19, 0.86),
+                    fontsize=7.8,
+                    color="#92400E",
+                    fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color="#B45309", lw=0.9),
+                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#FFFBEB", edgecolor="#FCD34D", alpha=0.95),
+                )
 
     # Trivial references: Always-Alarm & Never-Alarm
     axB.scatter([99.3], [1.0], color="#111827", marker="*", s=170, zorder=5)
@@ -521,9 +533,9 @@ def main() -> None:
         ax.set_title(title, fontsize=10, loc="left")
         ax.grid(alpha=0.22)
         ax.text(
-            0.99, 0.92, f"Healthy threshold = {th:.2f}",
-            transform=ax.transAxes, ha="right", va="top", fontsize=8.5,
-            bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.9),
+            0.08, 0.92, f"Healthy threshold = {th:.2f}",
+            transform=ax.transAxes, ha="left", va="top", fontsize=8.5,
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
         )
     axes[1].set_xlabel("Time (seconds)", fontsize=10)
 
