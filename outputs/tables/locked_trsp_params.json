@@ -1,0 +1,49 @@
+{
+  "baseline_frames": 30,
+  "min_event_frames": 10,
+  "min_alarm_frames": 5,
+  "label_map": {
+    "1": "NoComp",
+    "2": "ShElev",
+    "3": "TrRot",
+    "4": "LnFwr"
+  },
+  "healthy_thresholds": {
+    "ShElev_raw": -0.030838698874219805,
+    "TrRot_raw": 14.757096371610627,
+    "LnFwr_raw": -9.191820858626805,
+    "AnyComp_raw": 0.596333975020577,
+    "ShElev_cal": 0.03761585205793381,
+    "TrRot_cal": 9.222049686207493,
+    "LnFwr_cal": 9.319302390924026,
+    "AnyComp_cal": 0.4893919536847027
+  },
+  "healthy_zscore_stats_cal": {
+    "shelev_cal": {
+      "mean": 0.03855903446674347,
+      "std": 0.058582283556461334
+    },
+    "trrot_cal": {
+      "mean": 9.56668472290039,
+      "std": 10.966253280639648
+    },
+    "lnfwr_cal": {
+      "mean": 2.3184080123901367,
+      "std": 8.245490074157715
+    }
+  },
+  "healthy_zscore_stats_raw": {
+    "shelev_raw": {
+      "mean": -0.053386759012937546,
+      "std": 0.07682690769433975
+    },
+    "trrot_raw": {
+      "mean": 9.543463706970215,
+      "std": 10.527400970458984
+    },
+    "lnfwr_raw": {
+      "mean": -6.847123146057129,
+      "std": 14.33091926574707
+    }
+  }
+}
