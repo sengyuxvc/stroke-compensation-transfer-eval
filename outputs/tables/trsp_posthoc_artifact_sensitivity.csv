@@ -1,4 +1,6 @@
-Class,Artifact_Frames_pct,NoComp_Alarms_in_Artifact_pct,Primary_AUC,ArtifactRemoved_AUC_95CI,Primary_EvDet,ArtifactRemoved_EvDet,Primary_NoComp_Alarm_pct,ArtifactRemoved_NoComp_Alarm_pct,Primary_FA_min,ArtifactRemoved_FA_min
-ShElev,12.51,28.1,0.695,0.662 (0.512–0.899),0.333,0.238,14.6,11.9,5.18,4.85
-TrRot,12.51,29.0,0.737,0.758 (0.561–0.927),0.579,0.579,14.6,11.5,5.47,4.74
-LnFwr,12.51,6.6,0.649,"0.559 (desc., n=2)",0.0,0.0,13.7,14.6,4.52,3.98
+Class,Filter_Rule,Joints_Checked,Artifact_Frames_pct,NoComp_Alarms_in_Artifact_pct,Primary_AUC,Cleaned_AUC_95CI,Primary_EvDet,Cleaned_EvDet,Primary_NoComp_Alarm_pct,Cleaned_NoComp_Alarm_pct,Primary_FA_min,Cleaned_FA_min
+ShElev,Jump-Only (Non-Circular),"SpineShoulder, ShoulderL/R",1.66,3.3,0.695,0.697 (0.521–0.911),0.333,0.333,14.6,14.3,5.18,4.89
+ShElev,Jump + ShLock (Combined),"SpineShoulder, ShoulderL/R",5.27,24.8,0.695,0.676 (0.524–0.907),0.333,0.238,14.6,11.5,5.18,4.85
+TrRot,Jump-Only (Non-Circular),"SpineShoulder, ShoulderL/R",1.66,3.5,0.737,0.740 (0.536–0.894),0.579,0.579,14.6,14.1,5.47,5.18
+TrRot,Jump + ShLock (Combined),"SpineShoulder, ShoulderL/R",5.27,24.3,0.737,0.764 (0.559–0.918),0.579,0.579,14.6,11.4,5.47,4.95
+LnFwr,Jump-Only (Non-Circular),"SpineBase, SpineShoulder",8.4,6.6,0.649,"0.649 (desc., n=2)",0.0,0.0,13.7,14.0,4.52,3.83

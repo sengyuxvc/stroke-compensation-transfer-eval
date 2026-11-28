@@ -1,0 +1,5 @@
+Source_Type,Artifact_Stratum,N_Clips,Consensus_Comp_N,Consensus_Comp_pct,Consensus_NoComp_N,Clips
+FalseAlarm,Overlaps_Artifact,6,2,33.3,2,"CLIP_001,CLIP_004,CLIP_005,CLIP_008,CLIP_016,CLIP_018"
+FalseAlarm,Artifact_Free,6,2,33.3,2,"CLIP_007,CLIP_010,CLIP_012,CLIP_014,CLIP_017,CLIP_024"
+TruePositive,Overlaps_Artifact,3,2,66.7,0,"CLIP_003,CLIP_013,CLIP_015"
+TruePositive,Artifact_Free,9,4,44.4,4,"CLIP_002,CLIP_006,CLIP_009,CLIP_011,CLIP_019,CLIP_020,CLIP_021,CLIP_022,CLIP_023"

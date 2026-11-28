@@ -1,0 +1,4 @@
+Class,Detected_Events,AlarmStart_Minus_Onset_s_Med_Range,AlarmEnd_Minus_End_s_Med_Range,PreOnset_Triggered_pct,Primary_NoComp_Alarm_pct,Tol05s_NoComp_Alarm_pct,Primary_FA_min,Tol05s_FA_min
+ShElev,8/24,-2.30 [-12.20 to +0.07],+2.37 [+0.07 to +11.23],75.0%,14.6,14.1,5.18,5.28
+TrRot,22/38,-0.32 [-3.77 to +0.07],+0.47 [-0.20 to +7.60],95.5%,14.6,12.9,5.47,5.8
+LnFwr,0/11,NA (0 detected),NA (0 detected),NA,13.7,13.9,4.52,4.59

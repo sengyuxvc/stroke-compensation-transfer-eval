@@ -1,99 +1,40 @@
-# Paper 1 修订版实测结果汇总与推进报告（严格落实导师审阅意见）
+# 研究当前状态与待办追踪（Current Status & Action Tracker）
 
-> **修订日期**：2026-11-28  
-> **锁定分析方案**：[ANALYSIS_PLAN.md](./ANALYSIS_PLAN.md)  
-> **外部验证前 Git 锁定提交编号**：`721707c32861413b937cb464a0d5de683172283c` (`721707c`)  
-> **核心原则**：所有临床指标**仅在真实患者数据上计算**；全部 95% CI 采用**按受试者重抽样 Bootstrap ($B=1,000$)**；因果个人基线严格仅用试次开头固定 30 帧（1.0 秒），不使用任何未来信息；已删除 DCA、体位域偏移因果结论、未验证 ECE 预期及标题中的 `Home-Based`。
-
----
-
-## 一、底层数据核实摘要（已逐项代码核对）
-
-1. **TRSP（`archive.zip`，仅用去重后 `data_new/`）**：
-   - 19 人（健康 `H01–H10` 115 序列 / 49,910 帧；卒中患者 `P01–P09` 34 序列 / 20,935 帧），未调用官方有缺陷的 `load_data.py`。
-   - **已核实标签编码**：`1 = NoComp`、`2 = ShElev`（耸肩）、`3 = TrRot`（躯干旋转）、`4 = LnFwr`（躯干前倾）。
-   - **已核实三轴等比缩放**：每帧按肩宽归一化（`||ShR - ShL|| = 1.000`），按主轴分组的手臂相对骨段长中位数为 X=`1.007`、Y=`0.993`、Z=`1.004`（偏差 `<1%`），证实以“度”定义角度有效。
-   - **患者阳性事件分布（$\ge 10$ 帧 / 0.33 秒）**：`P01, P06, P07` 全程 0 代偿帧；其余 6 例患者共 73 个事件（耸肩 23 个 / 519 帧、旋转 39 个 / 1,023 帧、前倾 11 个 / 290 帧）。
-2. **IRDS（`SkeletonData.zip`，仅用 `Simplified/`）**：
-   - 对照 Miron et al. (*Data* 2021) 与 Zenodo 说明：**排除录制中断的 `217` 号（61 条）**及 **`CorrectLabel=3`（12 条）**。
-   - **15 例患者（`201–216` 除 `217`）**：1,110 条样本（正确 596，错误 514）；**14 例健康人（`101–107`, `301–307`）**：1,406 条样本（仅 7 条错误），健康人仅做描述性统计，**不混入主区分度评估**。
-3. **REHAB-120（Paper 2 状态）**：
-   - 已纠偏：*Scientific Data* 13:1136 发表于 **2026-08-05**，为**两周康复项目**（基线 120 人、出院 109 人，剔除 7 错误后共 222 次评估）；当前压缩包无受试者前后配对 ID 映射且含全零占位，**暂停启动 Paper 2，待核实前后配对与许可证后再议**。
+> **重要说明**：为避免多份文档数字与表述冲突，本文档仅保留**当前状态与待办事项**。所有锁定实验结果、统计口径与图表说明均以单一事实来源（Single Source of Truth）为准：
+> - **唯一结果汇总**：[CURRENT_RESULTS_SUMMARY.md](./CURRENT_RESULTS_SUMMARY.md)
+> - **版本控制分析方案**：[ANALYSIS_PLAN.md](./ANALYSIS_PLAN.md)（v1.3，含偏离日志 D1–D7）
+> - **STARD 2015 (+ TRIPOD+AI) 方法初稿**：[MANUSCRIPT_STARD_METHODS_DRAFT.md](./MANUSCRIPT_STARD_METHODS_DRAFT.md)
+> - **自动校验核心数字**：[manuscript_verified_numbers.json](./outputs/tables/manuscript_verified_numbers.json)
 
 ---
 
-## 二、TRSP 主要终点：零样本跨人群迁移（仅用健康人 `H01–H10` 训练/调阈值 → 测试 9 例卒中患者 `P01–P09`）
+## 1. 当前项目定位
 
-### 1. 逐帧与事件层面主结果（所有指标仅在 9 例患者 20,935 帧上计算，附按受试者 Bootstrap 95% CI）
-
-| 方法 | 代偿类别 | 帧级 AUC (95% CI) | 事件检出率 $\ge 10$f (95% CI) | 事件检出率 $\ge 15$f | 每分钟误报 FA/min (95% CI) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **单指标（无基线校准）** | `ShElev` (耸肩) | 0.552 (0.354–0.733) | 0.375 (0.000–0.778) | 0.421 | 5.65 (3.73–8.11) |
-| **单指标（前 30 帧因果基线）** | `ShElev` (耸肩) | **0.695 (0.520–0.908)** | 0.333 (0.000–0.889) | 0.421 | 5.18 (3.31–7.19) |
-| **单指标（无基线校准）** | `TrRot` (旋转) | 0.727 (0.555–0.862) | 0.474 (0.000–0.744) | 0.531 | **2.92 (1.12–5.44)** |
-| **单指标（前 30 帧因果基线）** | `TrRot` (旋转) | 0.737 (0.542–0.893) | 0.579 (0.000–0.800) | 0.656 | 5.47 (2.55–9.68) |
-| **单指标（无基线校准）** | `LnFwr` (前倾) | **0.808 (0.601–0.983)** | **1.000 (1.000–1.000)** | **1.000** | 4.43 (2.40–6.25) |
-| **单指标（前 30 帧因果基线）** | `LnFwr` (前倾) | 0.649 (0.449–0.925) | 0.000 (0.000–0.000) | 0.000 | 4.52 (1.15–7.79) |
-| **对照：RF（因果基线特征）** | `ShElev` / `TrRot` / `LnFwr` | 0.680 / 0.744 / 0.211 | 0.333 / 0.684 / 0.000 | — | 4.99 / 12.63 / 3.20 |
-| **对照：MLP（因果基线特征）** | `ShElev` / `TrRot` / `LnFwr` | 0.553 / 0.733 / 0.438 | 0.083 / 0.605 / 0.000 | — | 7.73 / 13.19 / 5.09 |
-| **对照：纯骨架 ST-GCN** | `ShElev` / `TrRot` / `LnFwr` | 0.495 / 0.802 / 0.955 | 0.000 / 0.474 / 0.818 | — | 4.99 / 7.07 / 3.96 |
-| **对照：双分支 Biomech-STGCN** | `ShElev` / `TrRot` / `LnFwr` | 0.564 / 0.851 / 0.786 | 0.000 / 0.632 / 0.091 | — | 3.77 / 6.03 / 3.39 |
-
-*(完整汇总见 `outputs/tables/trsp_primary_zeroshot_patients.csv`；逐人明细见 `outputs/tables/trsp_zeroshot_per_patient_{ShElev,TrRot,LnFwr,AnyComp}.csv`。)*
-
-### 2. 因果个人基线校准的配对受试者 Bootstrap 净变化（校准后 − 校准前）
-- **`ShElev`（耸肩）**：**$\Delta\text{AUC} = +0.143\ (95\%\text{ CI}: +0.009\text{ 至 }+0.297)$** — **95% CI 严格大于 0**，零训练即大幅超过纯骨架 ST-GCN (`0.495`) 与 Zhi et al. (2018) RNN (`0.27`)。
-- **`TrRot`（躯干旋转）**：$\Delta\text{AUC} = +0.010\ (-0.089\text{ 至 }+0.069)$，$\Delta\text{事件检出率} = +0.105\ (0.000\text{ 至 }+0.222)$，但误报率同步上升（$\Delta\text{FA/min} = +2.54\ [+0.44\text{ 至 }+5.19]$）。
-- **`LnFwr`（躯干前倾 — 关键临床机制发现）**：$\Delta\text{AUC} = -0.159\ (-0.363\text{ 至 }+0.042)$，$\Delta\text{事件检出率} = -1.000$。**结合 `P08` 逐人结果与时序图 (`fig2_trsp_patient_case_timeline.png`) 直观查明原因**：在 `P08` 内部，因果基线校准后的前倾曲线与 4 个真实事件峰值完美重合（**个体帧级 AUC = `0.987`，PR-AUC = `0.746`**），但健康人脚本演示的前倾幅度极大（中位 `+20.4°`），导致健康人调出的报警阈值高达 **`9.32°`**，而卒中患者 `P08` 真实自发前倾幅度仅 **`4.5°–8.9°`**，全部落在健康阈值下方。这直接实证了**“健康人演示幅度 ≠ 患者自发代偿幅度，即使排序区分度极高，阈值直接迁移仍会失效”**。
-
-### 3. 次要分析 1 & 2：TRSP 患者内部 9 折 LOSO（合并预测）vs 随机帧泄露审计
-- **患者内部 9 折 LOSO（仅 9 例患者，先合并 9 折预测）**：监督学习在 8 名患者上训练难以泛化到第 9 名未见患者（RF：`ShElev 0.476 / TrRot 0.571 / LnFwr 0.108 / AnyComp 0.391`；MLP：`0.465 / 0.638 / 0.277 / 0.505`），反而明显不如**无需患者训练标签的零样本生物力学指标**。
-- **随机帧泄露审计**：一旦按帧随机 5 折切分，同样 3 个模型的患者 AUC 虚假飙升至 **`0.962–0.998`**（较严格 LOSO 虚高 **`+0.46 至 +0.89` AUC**！），详表见 `outputs/tables/trsp_secondary_loso_and_leakage.csv`。
+- **修订后题目**：*Detectors tuned on simulated compensation transfer poorly to spontaneous compensation after stroke: a leakage-controlled, multi-cohort evaluation*
+- **目标期刊**：*Journal of NeuroEngineering and Rehabilitation (JNER)*、*IEEE JBHI*、*Sensors* 或 *Frontiers in Neurology*
+- **报告规范**：STARD 2015（诊断准确性评估框架）+ TRIPOD+AI（监督对比模型相关条目）
+- **版本控制锁定记录**：
+  - `721707c`：IRDS 外部验证前锁定 TRSP 指标定义与健康人阈值
+  - `c010045`：NTU 外部验证前锁定无阈值已知组对比方案
 
 ---
 
-## 三、外部验证 1（Git 锁定 `721707c` 后一次性运行）：IRDS 15 例患者内部结果
+## 2. 已完成里程碑
 
-> 仅在 **15 例患者（`201–216` 排除 `217`，共 1,110 样本：对 596 / 错 514）** 内部评估，无任何健康人混杂，且未根据结果回头调参。
-
-### 1. 锁定的 TRSP 生物力学指标零样本区分 IRDS 患者“做对 vs 做错”
-- 因果基线校准后的躯干前倾 `LnFwr_p95` 在未调参条件下即呈现稳健正向区分度：**AUC = `0.578 (95% CI: 0.503–0.646)`**（95% CI 严格高于 0.50，$p = 7.3 \times 10^{-6}$；未校准为 `0.432`，说明因果基线校准跨库消除了坐/站静息姿态混杂）。
-- 其余单一近端代偿指标 AUC 在 `0.466–0.571` 区间（符合临床预期：IRDS 的“错误动作”标签不仅包含躯干/肩部代偿，还包含肢体活动度不足、平面偏差等一般执行错误）。
-
-### 2. IRDS 15 例患者内部：严格受试者独立（LOSO / GroupKFold）vs 随机切分泄露审计
-| 协议 | 模型 | 患者内部 AUC (95% CI) | Macro-F1 | 错误动作召回率 |
-| :--- | :--- | :---: | :---: | :---: |
-| **15 折 LOSO（零泄露）** | **MLP (Biomech)** | **0.789 (0.721–0.867)** | **0.720** | **0.642** |
-| **15 折 LOSO（零泄露）** | RF (Biomech) | 0.751 (0.658–0.825) | 0.694 | 0.603 |
-| **15 折 LOSO（零泄露）** | GBDT (Biomech) | 0.720 (0.629–0.793) | 0.654 | 0.547 |
-| **5 折 GroupKFold（零泄露）** | MLP (Biomech) | 0.784 (0.722–0.852) | 0.704 | 0.588 |
-| **5 折 GroupKFold（零泄露）** | Dual-Stream Biomech-STGCN | 0.748 (0.671–0.814) | 0.675 | 0.582 |
-| **5 折 GroupKFold（零泄露）** | ST-GCN (Skeleton Only) | 0.736 (0.642–0.808) | 0.640 | 0.479 |
-| **5 折 GroupKFold（零泄露）** | RF / GBDT (Biomech) | 0.722 / 0.725 | 0.675 / 0.658 | 0.529 / 0.537 |
-| 有泄露 (`leaked_random`) | RF / MLP / Dual-Stream | **0.943 / 0.920 / 0.945** | **0.883 / 0.848 / 0.879** | **0.825 / 0.792 / 0.827** |
-
-> **关键诚实结论**：
-> 1. 剔除健康人混杂后，**纯生物力学特征 MLP (`0.789 [0.721–0.867]`) 表现最佳**，与 RF、GBDT、ST-GCN、Dual-Stream 的 95% CI 大幅重叠——印证导师判断：**核心贡献来自可解释的生物力学特征，而非复杂双分支网络**。
-> 2. 在 15 例患者内部，随机切分依然造成 **`+0.14 至 +0.22` AUC 的泄露虚高**（0.72–0.79 → 0.92–0.95）。
-> 3. 逐人明细 (`outputs/tables/irds_extval_per_patient_15.csv`) 显示，5 名轮椅患者个体 LOSO AUC 全部达到 `0.765–0.972`，直接推翻了旧版混入健康人时关于“轮椅体位域偏移”的误判。
+- [x] **TRSP 主评估与次要分析**（9 例脑卒中患者零样本迁移、患者内部 9 折 LOSO 与随机帧泄露审计）
+- [x] **外部验证 1（IRDS 15 例患者）**：严格受试者级推断 + Holm–Bonferroni 校正（内部重训练与泄露审计置于补充材料）
+- [x] **外部验证 2（NTU `02Kinect+IMU`，14 例卒中 vs 12 例健康 `pureNormal`）**：预指定 3 项无阈值主指标 + Holm–Bonferroni 校正
+- [x] **事后机制与敏感性分析**：幅度差值分布、按指标区分的伪影剔除（含非循环仅跳变对照）、标签边界偏移与 ±0.5 s 容差、无肩胛中线代理指标分析
+- [x] **科研诚信清理**：彻底清除全部合成数据代码与旧图，确认 100% 真实临床数据输出
+- [x] **事后双盲临床复核**（24 段三视图火柴人动图，两位专业人员独立盲评及伪影分层分析）
+- [x] **全套投稿级图表**：图 1–5 与补充图 S1（见 `outputs/figures/`）
 
 ---
 
-## 四、已落盘的修订版产出清单与下一步待办
+## 3. 投稿前待办事项
 
-- **锁定方案与参数**：`ANALYSIS_PLAN.md`、`outputs/tables/locked_trsp_params.json`（Git Commit `721707c`）
-- **TRSP 结果表与图**：
-  - `outputs/tables/trsp_primary_zeroshot_patients.csv`
-  - `outputs/tables/trsp_baseline_calibration_paired_delta.csv`
-  - `outputs/tables/trsp_secondary_loso_and_leakage.csv`
-  - `outputs/tables/trsp_zeroshot_per_patient_{ShElev,TrRot,LnFwr,AnyComp}.csv`
-  - `outputs/figures/fig1_trsp_zeroshot_auc_comparison.png` / `fig2_trsp_patient_case_timeline.png`
-- **IRDS 外部验证表**：
-  - `outputs/tables/irds_extval_table1_descriptive.csv`
-  - `outputs/tables/irds_extval_locked_indicators.csv`
-  - `outputs/tables/irds_extval_patient_only_benchmark.csv`
-  - `outputs/tables/irds_extval_per_patient_15.csv`
-- **下一步（待 NTU Zenodo `6075092` 下载完成后）**：
-  1. 核实 NTU 14 例卒中患者的关节格式、异常标签及每例患者的 FMA 评分映射；
-  2. 使用已锁定提交 `721707c` 一次性执行外部验证 2（患者 vs 健康人代偿时间占比差异，以及与 FMA 评分的 Spearman 相关）；
-  3. 补齐泄露审计对比图与基线校准前后森林图，随后进入论文英文初稿撰写。
+- [ ] **GitHub 公开 + Zenodo 存档获取 DOI + OSF 上传 `ANALYSIS_PLAN.md`**（使锁定版本时间戳可由第三方核验）
+- [ ] **临床复核独立性确认**：如计划纳入两位完全未参与前期分析的外部独立治疗师复核（含健康人脚本演示评分前校准），复用 `scripts/blinded_audit_webapp.py` 与 `outputs/clinical_audit/CLINICAL_RATER_MANUAL.md` 执行并更新复核表
+- [ ] **医院伦理豁免备案确认**：在投稿前补填本院伦理委员会豁免编号（仅涉及公开去标识化数据的二次分析）
+- [ ] **英文全文初稿撰写**：基于已定稿的 Methods（`MANUSCRIPT_STARD_METHODS_DRAFT.md`）补齐 Abstract、Introduction、Results 与 Discussion（纳入 Zhi 2018、Zhu 2026、Cóias 2025、Unger 2025、Ismail-Fawaz Rehab-Pile 等近期文献）
+- [ ] **REHAB-120（暂缓）**：待确认受试者配对表与数据许可后再评估是否另作独立研究，不并入本篇论文
