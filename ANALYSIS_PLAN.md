@@ -45,7 +45,7 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
 ---
 
 ## 3. External Validation 2 Protocol: NTU (`Zenodo 6075092`, Locked Prior to Execution in `c010045`)
-- Strictly `02Kinect+IMU` (30.0 Hz from `kTime`), comparing 14 right-arm-affected chronic stroke survivors (`unhealthy/`, age 44–86 yrs) vs. 12 healthy controls (`pureNormal/` only, age 25–59 yrs; excluding `mixAbnormal/`), across all 4 tasks (`comb, pour, rect, tab`; 228 sessions).
+- Strictly `02Kinect+IMU` (30.0 Hz from `kTime`), comparing 14 right-arm-affected chronic stroke survivors (`unhealthy/`, age 44–86 yrs) vs. 12 healthy controls (`pureNormal/` only, age 25–59 yrs; excluding `mixAbnormal/`), across all 4 tasks (`COMB, RECT, POUR, TAP` [exported filename code `TAB`]; 228 sessions; NTU IRB-2018-03-036).
 - 3 pre-specified primary indicators (subject-median across trials of per-trial 95th-percentile excursion from initial 30-frame baseline): `|Δ trunkFrontalTilt|`, `|Δ trunkOrientationY|`, `|Δ rightSide.preShoulderUp|`, plus signed positive shoulder lift as planned secondary check. Subject-level Cliff's $\delta$ (Bootstrap 95% CI, $B=2,000$) and exact Mann–Whitney $U$ with Holm correction across the 3 primary indicators.
 
 ---
@@ -66,8 +66,8 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
    - Kinect skeletons lack a scapula-independent direct measure of axial thoracic rotation (seated hips suffer occlusion/drift). As an exploratory contrast, we evaluate a scapula-free midline spine coronal-tilt proxy (`SpineBase → SpineShoulder`, measuring coronal shift rather than true axial twist) under the identical healthy-only pipeline.
 6. **Post-Hoc Blinded Two-Therapist Clinical Audit (24 Clips)**:
    - Sample 12 longest `NoComp` false alarms (4/class, $\le 2$/patient/class) + 12 ground-truth true positives (4/class) rendered as synchronized 3-view stick-figure GIFs (`CLIP_001`–`CLIP_024`, zero labels/IDs/alarms).
-   - **Rater Independence & Pre-Rating Calibration Standard**: Ideally performed by two independent rehabilitation therapists with no prior exposure to study figures/results, preceded by a brief visual calibration using healthy scripted demonstration clips outside the 24-clip audit set.
-   - **Unblinding & Artifact Stratification**: Compute Cohen's $\kappa$ (binary & 4-class), report both all `n=24` clips and sensitivity excluding any dual-flagged ungradable artifact clips, stratify consensus rates by overlap with indicator-specific artifact zones, and interpret the consensus compensation rate in `FalseAlarm` clips strictly as an **upper-bound estimate of label-omission contribution** (never used to recompute primary false-alarm rates).
+   - **Blinded Rating Procedure**: Executed independently by two rehabilitation therapists who had no involvement in prior computational analyses and had not viewed any study results or figures, using an isolated local web UI (`scripts/blinded_audit_webapp.py`) and standardized instruction manual (`CLINICAL_RATER_MANUAL.md`).
+   - **Unblinding & Artifact Stratification**: Compute Cohen's $\kappa$ (binary & 4-class), report both all `n=24` clips and sensitivity excluding any dual-flagged ungradable artifact clips (`CLIP_004`), stratify consensus rates by overlap with indicator-specific artifact zones, report positive-control confirmation alongside false-alarm confirmation to assess stick-figure readability and reference-label reliability, and interpret the consensus compensation rate in `FalseAlarm` clips strictly as an **upper-bound estimate of label-omission contribution** (never extrapolated to total alarm time or used to recompute primary false-alarm rates).
 
 ---
 

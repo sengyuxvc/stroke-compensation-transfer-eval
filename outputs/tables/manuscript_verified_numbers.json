@@ -44,5 +44,45 @@
       "n_sessions": 9,
       "min_frames": 646
     }
+  },
+  "effective_bootstrap_resamples_B1000_seed42": {
+    "ShElev": 977,
+    "TrRot": 1000,
+    "LnFwr_suppressed": 887,
+    "AnyComp": 1000
+  },
+  "fig4_causal_single_threshold_sweep_ge80pct_detection": {
+    "ShElev": {
+      "min_nocomp_alarm_pct_at_ge80pct_det": 47.7,
+      "achieved_det": 0.833
+    },
+    "TrRot": {
+      "min_nocomp_alarm_pct_at_ge80pct_det": 44.7,
+      "achieved_det": 0.868
+    },
+    "LnFwr": {
+      "min_nocomp_alarm_pct_at_ge80pct_det": 38.6,
+      "achieved_det": 0.818
+    }
+  },
+  "trsp_lnfwr_per_patient_auc": {
+    "zeroshot_causal_single_P05": 0.409,
+    "zeroshot_causal_single_P08": 0.987,
+    "loso_RF_P05": 0.417,
+    "loso_RF_P08": 0.3
+  },
+  "irds_supplementary_leakage": {
+    "group_kfold_auc_range": [
+      0.722,
+      0.784
+    ],
+    "leaked_random_auc_range": [
+      0.893,
+      0.945
+    ],
+    "inflation_range_vs_group_kfold": [
+      0.136,
+      0.221
+    ]
   }
 }
