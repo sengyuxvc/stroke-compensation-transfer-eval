@@ -1,0 +1,25 @@
+Clip_ID,Source_Type,Target_Class,Subject,Condition,Event_Start_Frame,Event_End_Frame,Clip_Start_Frame,Clip_End_Frame,GIF_File,Rater1_AnyComp_0or1,Rater1_Type_NoComp_ShElev_TrRot_LnFwr,Rater1_Notes,Rater2_AnyComp_0or1,Rater2_Type_NoComp_ShElev_TrRot_LnFwr,Rater2_Notes,Consensus_Comp,Consensus_NoComp,Consensus_ExactClass,Dual_Flagged_Ungradable
+CLIP_001,FalseAlarm,LnFwr,P01,Rch_Sd2Sd_Bck_R_1,480,588,474,588,clips/CLIP_001.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_002,TruePositive,TrRot,P04,Rch_Sd2Sd_Bck_R,576,665,561,665,clips/CLIP_002.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_003,TruePositive,LnFwr,P05,Rch_Fwr_Bck_L,14,59,0,74,clips/CLIP_003.gif,1,TrRot,合并多种代偿 三种都有,1,LnFwr,,1,0,0,0
+CLIP_004,FalseAlarm,TrRot,P07,Rch_Sd2Sd_Bck_L,617,711,604,724,clips/CLIP_004.gif,1,LnFwr,图片无法辨认 超出画面,1,LnFwr,图片范围有误,1,0,0,1
+CLIP_005,FalseAlarm,ShElev,P07,Rch_Fwr_Bck_L,61,135,46,150,clips/CLIP_005.gif,1,ShElev,,1,ShElev,,1,0,1,0
+CLIP_006,TruePositive,TrRot,P04,Rch_Sd2Sd_Bck_R,180,219,165,234,clips/CLIP_006.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_007,FalseAlarm,LnFwr,P06,Rch_Sd2Sd_Bck_R,87,743,355,475,clips/CLIP_007.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_008,FalseAlarm,ShElev,P07,Rch_Fwr_Bck_L,168,418,233,353,clips/CLIP_008.gif,1,ShElev,,0,NoComp,,0,0,0,0
+CLIP_009,TruePositive,LnFwr,P08,Rch_Fwr_Bck_L_2,651,686,636,686,clips/CLIP_009.gif,1,ShElev,,1,LnFwr,,1,0,0,0
+CLIP_010,FalseAlarm,TrRot,P05,Rch_Fwr_Bck_L,70,133,55,148,clips/CLIP_010.gif,1,TrRot,,1,TrRot,,1,0,1,0
+CLIP_011,TruePositive,TrRot,P02,Rch_Sd2Sd_Bck_R,341,402,326,417,clips/CLIP_011.gif,1,ShElev,,0,NoComp,,0,0,0,0
+CLIP_012,FalseAlarm,ShElev,P01,Rch_Sd2Sd_Bck_L_2,478,691,524,644,clips/CLIP_012.gif,1,TrRot,,0,NoComp,,0,0,0,0
+CLIP_013,TruePositive,ShElev,P08,Rch_Fwr_Bck_L_2,315,349,300,364,clips/CLIP_013.gif,1,ShElev,,0,NoComp,,0,0,0,0
+CLIP_014,FalseAlarm,ShElev,P01,Rch_Sd2Sd_Bck_L_2,162,295,168,288,clips/CLIP_014.gif,0,NoComp,,1,TrRot,,0,0,0,0
+CLIP_015,TruePositive,TrRot,P05,Rch_Sd2Sd_Bck_R_2,319,365,304,380,clips/CLIP_015.gif,1,LnFwr,,1,LnFwr,,1,0,0,0
+CLIP_016,FalseAlarm,LnFwr,P01,Rch_Sd2Sd_Bck_R_1,20,134,17,137,clips/CLIP_016.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_017,FalseAlarm,LnFwr,P06,Rch_Sd2Sd_Bck_R,1106,1280,1133,1253,clips/CLIP_017.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_018,FalseAlarm,TrRot,P07,Rch_Fwr_Bck_L,168,418,233,353,clips/CLIP_018.gif,1,ShElev,,0,NoComp,,0,0,0,0
+CLIP_019,TruePositive,LnFwr,P05,Rch_Fwr_Bck_L,142,178,127,193,clips/CLIP_019.gif,1,TrRot,,1,TrRot,,1,0,0,0
+CLIP_020,TruePositive,ShElev,P08,Rch_Fwr_Bck_L_2,56,94,41,109,clips/CLIP_020.gif,1,LnFwr,,1,LnFwr,,1,0,0,0
+CLIP_021,TruePositive,LnFwr,P08,Rch_Fwr_Bck_L_2,519,542,504,557,clips/CLIP_021.gif,1,LnFwr,,1,LnFwr,,1,0,1,0
+CLIP_022,TruePositive,ShElev,P03,Rch_Fwr_Bck_R,381,411,366,426,clips/CLIP_022.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_023,TruePositive,ShElev,P03,Rch_Fwr_Bck_R,461,508,446,508,clips/CLIP_023.gif,0,NoComp,,0,NoComp,,0,1,0,0
+CLIP_024,FalseAlarm,TrRot,P01,Rch_Sd2Sd_Bck_L_2,47,126,32,141,clips/CLIP_024.gif,1,TrRot,,1,TrRot,,1,0,1,0
