@@ -1,0 +1,4 @@
+Class,Unit,Patient_NoComp_Frame_Med_IQR,Patient_Spontaneous_Frame_Med_IQR,Healthy_Scripted_Frame_Med_IQR,Healthy_minus_Patient_MedDiff,Patient_Subj_Medians,Healthy_Threshold
+ShElev,torso units,"0.00 [-0.01, 0.02]","0.02 [0.00, 0.07]","0.07 [0.03, 0.10]",0.05,P02:+0.02; P03:+0.00; P08:+0.07,0.038
+TrRot,°,"3.39 [1.09, 6.68]","9.75 [4.14, 18.66]","14.81 [4.74, 26.28]",5.06,P02:+3.90; P04:+10.66; P05:+17.25; P08:+21.31; P09:+2.01,9.222
+LnFwr,°,"-0.02 [-3.76, 3.80]","1.30 [0.43, 5.44]","20.41 [14.27, 28.40]",19.11,P05:+0.80; P08:+8.00,9.319

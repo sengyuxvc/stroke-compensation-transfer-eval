@@ -1,0 +1,8 @@
+Dimension,Group,Subjects,Samples,Correct_N,Incorrect_N,Incorrect_pct
+cohort,healthy,14,1406,1399,7,0.5
+cohort,patient,15,1110,596,514,46.3
+posture,chair,13,842,687,155,18.4
+posture,sit,2,110,110,0,0.0
+posture,stand,21,1215,1022,193,15.9
+posture,stand-frame,1,51,46,5,9.8
+posture,wheelchair,5,298,130,168,56.4

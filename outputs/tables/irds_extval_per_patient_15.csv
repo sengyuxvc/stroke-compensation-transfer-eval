@@ -1,0 +1,16 @@
+Patient,Posture,N_Reps,Incorrect_N,RF_LOSO_AUC,RF_LOSO_IncRecall
+201,wheelchair,111,92,0.804,0.935
+202,stand,107,16,0.395,0.0
+203,wheelchair,50,34,0.972,0.941
+204,chair,175,107,0.556,0.495
+205,stand,21,2,0.211,0.0
+206,"chair,stand",140,67,0.734,0.612
+207,stand,89,84,0.836,0.643
+209,wheelchair,53,14,0.808,0.929
+210,wheelchair,32,7,0.869,0.714
+211,stand,48,19,0.702,0.0
+212,wheelchair,52,21,0.765,0.619
+213,stand,54,15,0.803,0.0
+214,stand-frame,51,5,0.37,0.2
+215,stand,73,13,0.592,0.385
+216,stand,54,18,0.881,0.389
