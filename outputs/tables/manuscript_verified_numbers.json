@@ -84,5 +84,203 @@
       0.136,
       0.221
     ]
+  },
+  "d10_same_task_calibration": {
+    "lock_commit": "43b883b",
+    "eligibility_summary": {
+      "Sd2Sd": {
+        "n_eligible_patients": 7,
+        "eligible_patients": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P09"
+        ],
+        "excluded_patients": [
+          "P07",
+          "P08"
+        ]
+      },
+      "Fwr": {
+        "n_eligible_patients": 6,
+        "eligible_patients": [
+          "P02",
+          "P03",
+          "P04",
+          "P06",
+          "P07",
+          "P08"
+        ],
+        "excluded_patients": [
+          "P01",
+          "P05",
+          "P09"
+        ]
+      }
+    },
+    "pooled_results": {
+      "D10_Sd2Sd_TrRot": {
+        "n_eligible_patients": 7,
+        "n_positive_eligible_patients": 4,
+        "positive_eligible_patients": [
+          "P02",
+          "P04",
+          "P05",
+          "P09"
+        ],
+        "eval_events": 21,
+        "inference_mode": "Descriptive_Only_NoCI",
+        "c0": {
+          "n_events": 21,
+          "n_detected": 7,
+          "Event_DetRate": 0.3333,
+          "NoComp_Alarm_Time_pct": 12.3093,
+          "FA_per_min": 4.4697,
+          "Frame_F1": 0.2128,
+          "Tradeoff_Index": 0.2102
+        },
+        "c1_free_q95": {
+          "n_events": 21,
+          "n_detected": 4,
+          "Event_DetRate": 0.1905,
+          "NoComp_Alarm_Time_pct": 17.5772,
+          "FA_per_min": 2.8734,
+          "Frame_F1": 0.0828,
+          "Tradeoff_Index": 0.0147
+        },
+        "c1_floor_q95": {
+          "n_events": 21,
+          "n_detected": 4,
+          "Event_DetRate": 0.1905,
+          "NoComp_Alarm_Time_pct": 6.5981,
+          "FA_per_min": 2.8734,
+          "Frame_F1": 0.1273,
+          "Tradeoff_Index": 0.1245
+        },
+        "delta_c1_free_minus_c0": {
+          "NoComp_Alarm_Time_pct": 5.27,
+          "Event_DetRate": -0.1429,
+          "Frame_F1": -0.1301,
+          "Tradeoff_Index": -0.1955
+        },
+        "delta_c1_floor_minus_c0": {
+          "NoComp_Alarm_Time_pct": -5.71,
+          "Event_DetRate": -0.1429,
+          "Frame_F1": -0.0855,
+          "Tradeoff_Index": -0.0857
+        },
+        "pos_patients_improved_nocomp_without_loss_det": "0/4"
+      },
+      "D10_Fwr_ShElev": {
+        "n_eligible_patients": 6,
+        "n_positive_eligible_patients": 3,
+        "positive_eligible_patients": [
+          "P02",
+          "P03",
+          "P08"
+        ],
+        "eval_events": 16,
+        "inference_mode": "Descriptive_Only_NoCI",
+        "c0": {
+          "n_events": 16,
+          "n_detected": 5,
+          "Event_DetRate": 0.3125,
+          "NoComp_Alarm_Time_pct": 14.3039,
+          "FA_per_min": 4.202,
+          "Frame_F1": 0.1801,
+          "Tradeoff_Index": 0.1695
+        },
+        "c1_free_q95": {
+          "n_events": 16,
+          "n_detected": 4,
+          "Event_DetRate": 0.25,
+          "NoComp_Alarm_Time_pct": 27.865,
+          "FA_per_min": 10.6961,
+          "Frame_F1": 0.0859,
+          "Tradeoff_Index": -0.0287
+        },
+        "c1_floor_q95": {
+          "n_events": 16,
+          "n_detected": 3,
+          "Event_DetRate": 0.1875,
+          "NoComp_Alarm_Time_pct": 8.9134,
+          "FA_per_min": 2.292,
+          "Frame_F1": 0.131,
+          "Tradeoff_Index": 0.0984
+        },
+        "delta_c1_free_minus_c0": {
+          "NoComp_Alarm_Time_pct": 13.56,
+          "Event_DetRate": -0.0625,
+          "Frame_F1": -0.0942,
+          "Tradeoff_Index": -0.1981
+        },
+        "delta_c1_floor_minus_c0": {
+          "NoComp_Alarm_Time_pct": -5.39,
+          "Event_DetRate": -0.125,
+          "Frame_F1": -0.0491,
+          "Tradeoff_Index": -0.0711
+        },
+        "pos_patients_improved_nocomp_without_loss_det": "0/3"
+      },
+      "D10_Fwr_LnFwr": {
+        "n_eligible_patients": 6,
+        "n_positive_eligible_patients": 1,
+        "positive_eligible_patients": [
+          "P08"
+        ],
+        "eval_events": 4,
+        "inference_mode": "Descriptive_Only_NoCI",
+        "c0": {
+          "n_events": 4,
+          "n_detected": 0,
+          "Event_DetRate": 0.0,
+          "NoComp_Alarm_Time_pct": 11.1205,
+          "FA_per_min": 5.348,
+          "Frame_F1": 0.0,
+          "Tradeoff_Index": -0.1112
+        },
+        "c1_free_q95": {
+          "n_events": 4,
+          "n_detected": 4,
+          "Event_DetRate": 1.0,
+          "NoComp_Alarm_Time_pct": 29.1596,
+          "FA_per_min": 14.8981,
+          "Frame_F1": 0.1036,
+          "Tradeoff_Index": 0.7084
+        },
+        "c1_floor_q95": {
+          "n_events": 4,
+          "n_detected": 0,
+          "Event_DetRate": 0.0,
+          "NoComp_Alarm_Time_pct": 11.1205,
+          "FA_per_min": 5.348,
+          "Frame_F1": 0.0,
+          "Tradeoff_Index": -0.1112
+        },
+        "delta_c1_free_minus_c0": {
+          "NoComp_Alarm_Time_pct": 18.04,
+          "Event_DetRate": 1.0,
+          "Frame_F1": 0.1036,
+          "Tradeoff_Index": 0.8196
+        },
+        "delta_c1_floor_minus_c0": {
+          "NoComp_Alarm_Time_pct": 0.0,
+          "Event_DetRate": 0.0,
+          "Frame_F1": 0.0,
+          "Tradeoff_Index": 0.0
+        },
+        "pos_patients_improved_nocomp_without_loss_det": "0/1"
+      }
+    },
+    "interpretation": {
+      "primary_indicator": "TrRot (D10-Sd2Sd)",
+      "n_positive_eligible_patients": 4,
+      "n_improved_nocomp_without_det_loss": 0,
+      "majority_threshold_met": false,
+      "fixed_rule_outcome": "D9_NULL_RESULT_ALSO_HELD_UNDER_TASK_MATCHED_CALIBRATION"
+    }
   }
 }

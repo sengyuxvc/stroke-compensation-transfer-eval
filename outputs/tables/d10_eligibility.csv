@@ -1,0 +1,19 @@
+Patient,Task_Family,Eligible,N_Family_Seqs,Sequence_List,CAL_Sequence,EVAL_Sequences,CAL_PostBaseline_NoComp_Frames,CAL_PostBaseline_NoComp_Sec,EVAL_Frames,EVAL_NoComp_Sec,EVAL_TrRot_Events,EVAL_ShElev_Events,EVAL_LnFwr_Events
+P01,Sd2Sd,True,4,Rch_Sd2Sd_Bck_L_1; Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_1; Rch_Sd2Sd_Bck_R_2,Rch_Sd2Sd_Bck_L_1,Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_1; Rch_Sd2Sd_Bck_R_2,668,22.27,2142,71.4,0,0,0
+P02,Sd2Sd,True,2,Rch_Sd2Sd_Bck_L; Rch_Sd2Sd_Bck_R,Rch_Sd2Sd_Bck_L,Rch_Sd2Sd_Bck_R,472,15.73,455,11.0,5,0,0
+P03,Sd2Sd,True,2,Rch_Sd2Sd_Bck_L; Rch_Sd2Sd_Bck_R,Rch_Sd2Sd_Bck_L,Rch_Sd2Sd_Bck_R,486,16.2,457,15.23,0,0,0
+P04,Sd2Sd,True,2,Rch_Sd2Sd_Bck_L; Rch_Sd2Sd_Bck_R,Rch_Sd2Sd_Bck_L,Rch_Sd2Sd_Bck_R,585,19.5,665,14.63,5,0,0
+P05,Sd2Sd,True,3,Rch_Sd2Sd_Bck_L_1; Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_2,Rch_Sd2Sd_Bck_L_1,Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_2,375,12.5,1062,27.37,9,0,0
+P06,Sd2Sd,True,2,Rch_Sd2Sd_Bck_L; Rch_Sd2Sd_Bck_R,Rch_Sd2Sd_Bck_L,Rch_Sd2Sd_Bck_R,568,18.93,1280,42.67,0,0,0
+P07,Sd2Sd,False,1,Rch_Sd2Sd_Bck_L,,,0,0.0,0,0.0,0,0,0
+P08,Sd2Sd,False,1,Rch_Sd2Sd_Bck_L,,,0,0.0,0,0.0,0,0,0
+P09,Sd2Sd,True,2,Rch_Sd2Sd_Bck_L_1; Rch_Sd2Sd_Bck_L_2,Rch_Sd2Sd_Bck_L_1,Rch_Sd2Sd_Bck_L_2,168,5.6,209,5.63,2,0,0
+P01,Fwr,False,0,,,,0,0.0,0,0.0,0,0,0
+P02,Fwr,True,2,Rch_Fwr_Bck_L; Rch_Fwr_Bck_R,Rch_Fwr_Bck_L,Rch_Fwr_Bck_R,324,10.8,445,11.9,0,4,0
+P03,Fwr,True,2,Rch_Fwr_Bck_L; Rch_Fwr_Bck_R,Rch_Fwr_Bck_L,Rch_Fwr_Bck_R,401,13.37,508,11.53,0,6,0
+P04,Fwr,True,2,Rch_Fwr_Bck_L; Rch_Fwr_Bck_R,Rch_Fwr_Bck_L,Rch_Fwr_Bck_R,373,12.43,720,24.0,0,0,0
+P05,Fwr,False,1,Rch_Fwr_Bck_L,,,0,0.0,0,0.0,0,0,0
+P06,Fwr,True,3,Rch_Fwr_Bck_L; Rch_Fwr_Bck_R; Rch_Fwr_Bck_R_2,Rch_Fwr_Bck_L,Rch_Fwr_Bck_R; Rch_Fwr_Bck_R_2,417,13.9,1650,55.0,0,0,0
+P07,Fwr,True,2,Rch_Fwr_Bck_L; Rch_Fwr_Bck_R_1,Rch_Fwr_Bck_L,Rch_Fwr_Bck_R_1,713,23.77,501,16.7,0,0,0
+P08,Fwr,True,3,Rch_Fwr_Bck_L_1; Rch_Fwr_Bck_L_2; Rch_Fwr_Bck_R,Rch_Fwr_Bck_L_1,Rch_Fwr_Bck_L_2; Rch_Fwr_Bck_R,580,19.33,1377,37.93,0,6,4
+P09,Fwr,False,0,,,,0,0.0,0,0.0,0,0,0
