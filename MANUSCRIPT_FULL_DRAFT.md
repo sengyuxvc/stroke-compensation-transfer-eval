@@ -253,7 +253,7 @@ All datasets are publicly accessible from their original providers:
 - IntelliRehabDS (IRDS): Zenodo DOI https://doi.org/10.5281/zenodo.4610859 (CC BY 4.0 license; Miron et al. [27]).
 - NTU Repetitive Motion Capture: Zenodo DOI https://doi.org/10.5281/zenodo.6075092 (Jatesiktat et al. [28]).
 
-All analysis code, verified metrics (*manuscript_verified_numbers.json*), blinded audit tools, de-identified rating records, and the version-controlled analysis plan (*ANALYSIS_PLAN.md*, commits 721707c and c010045) will be published on GitHub, archived on Zenodo with a persistent DOI (reserved prior to submission), and mirrored on OSF.
+All analysis code, verified metrics (*manuscript_verified_numbers.json*), blinded audit tools, de-identified rating records, and the version-controlled analysis plan (*ANALYSIS_PLAN.md*, commits 721707c and c010045) are hosted on GitHub (https://github.com/sengyuxvc/stroke-compensation-transfer-eval) and archived on Zenodo with reserved persistent DOI https://doi.org/10.5281/zenodo.24644341 (and mirrored on OSF).
 
 ### Author Contributions
 Can Liu (C.L.): Conceptualization; clinical definition of proximal compensation indicators; blinded clinical rating (Rater 1); clinical interpretation; Writing – review & editing. Jinkui Cao (J.C.): Blinded clinical rating (Rater 2); verification of clinical rating criteria; Writing – review & editing. Yu Sheng (Y.S.): Methodology; Software; Formal analysis; Data curation; Visualization; preparation and blinding of audit clips; Supervision; Writing – original draft. All authors read and approved the final manuscript.
