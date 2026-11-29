@@ -27,6 +27,6 @@
 ## 二、点击 Submit 前的最后 4 步核验
 
 1. **在 Microsoft Word 中抽检主稿宽表与行号**：打开 `01_Main_Manuscript_JNER.docx`，确认左侧连续行号正常显示，重点检查 **Table 2**（10 列）、**Table 3A**（7 列）及 **Table 3B**（9 列）均完整落在页边距内未裁切或异常折行。
-2. **推送最新 D9 代码并发布 Zenodo 新版本（v1.1.0）**：在点击投稿前，将本地包含 `ANALYSIS_PLAN.md` v1.5（commit `8e330cd`）和 `scripts/run_d9_patient_calibration.py`（commit `77abcf1`）的 `main` 分支推送至 GitHub（`https://github.com/sengyuxvc/stroke-compensation-transfer-eval`），并在 Zenodo（`https://zenodo.org/records/24644341`）点击 **New version** 上传同步后的压缩包并发布（Zenodo Concept DOI 会自动指向最新版本，原记录 `10.5281/zenodo.24644341` 亦持续可访问）。
+2. **已公开归档复核**：GitHub（`https://github.com/sengyuxvc/stroke-compensation-transfer-eval`，`v1.1.0`）与 Zenodo v1.1.0（`https://doi.org/10.5281/zenodo.24652024`，全版本 Concept DOI `https://doi.org/10.5281/zenodo.24644340`）均已公开上线；投稿前用浏览器无痕窗口点击两个链接确认均可免登录访问。
 3. **确认 GitHub 仓库为 Public 可访问**：无痕窗口打开 `https://github.com/sengyuxvc/stroke-compensation-transfer-eval`，确认审稿人可直接查验 `ANALYSIS_PLAN.md`、`scripts/run_d9_patient_calibration.py` 及 Git 历史提交。
 4. **三位作者最终签核**：刘灿（`13281125075@163.com`, ORCID `0009-0001-1886-1824`）、曹金奎（`18408254540@163.com`）、盛瑜（`shengyuxv@126.com`, ORCID `0009-0003-1624-3760`）确认最终中英文稿件与投稿包一致。

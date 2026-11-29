@@ -23,7 +23,7 @@ In accordance with *JNER* policies, we confirm that:
 - This manuscript is original, has not been published previously, and is not currently under consideration for publication elsewhere.
 - All authors have read and approved the final manuscript and agree to its submission to *JNER*.
 - The study is reported in accordance with STARD 2015 (Additional file 2) and relevant TRIPOD+AI items (Additional file 3), accompanied by 5 main figures and complete supplementary figures, tables, and Git lock-commit timeline evidence in Additional file 1.
-- All analysis code, locked protocol commits, verified numerical summaries, and de-identified blinded clinical audit records are publicly available on GitHub (https://github.com/sengyuxvc/stroke-compensation-transfer-eval) and archived on Zenodo (DOI: https://doi.org/10.5281/zenodo.24644341).
+- All analysis code, locked protocol commits, verified numerical summaries, and de-identified blinded clinical audit records are publicly available on GitHub (https://github.com/sengyuxvc/stroke-compensation-transfer-eval) and archived on Zenodo (v1.1.0 DOI: https://doi.org/10.5281/zenodo.24652024; concept DOI: https://doi.org/10.5281/zenodo.24644340).
 - The authors declare no competing interests.
 
 Thank you for your time and consideration. We look forward to your editorial assessment.

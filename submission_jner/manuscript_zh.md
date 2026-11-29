@@ -293,7 +293,7 @@ AnyComp：任意代偿；AUC：受试者工作特征曲线下面积；Biomech-ST
 
 ## 数据与材料可用性
 
-全部原始数据集均可自原发布渠道公开获取：TRSP（GitHub：https://github.com/zhiderek/TRSPD；Kaggle：https://www.kaggle.com/datasets/derekdb/toronto-robot-stroke-posture-dataset；GitHub 仓库未标明许可证；原始论文 [@dolatabadi2017; @zhi2018]）；IntelliRehabDS（IRDS，Zenodo：https://doi.org/10.5281/zenodo.4610859，CC BY 4.0 许可 [@miron2021]）；NTU 重复运动捕捉数据集（Zenodo：https://doi.org/10.5281/zenodo.6075092 [@jatesiktat2022]）。本研究全部分析代码、经核验的统计汇总（*manuscript_verified_numbers.json* 与 *d9_\*.csv*）、盲法审查工具、去标识化评分记录及版本控制分析计划（*ANALYSIS_PLAN.md*，锁版提交 721707c、c010045 与 8e330cd）均已在 GitHub（https://github.com/sengyuxvc/stroke-compensation-transfer-eval）开源，并归档于 Zenodo（https://doi.org/10.5281/zenodo.24644341；终稿投稿时同步发布含 D9 的更新版本归档）。
+全部原始数据集均可自原发布渠道公开获取：TRSP（GitHub：https://github.com/zhiderek/TRSPD；Kaggle：https://www.kaggle.com/datasets/derekdb/toronto-robot-stroke-posture-dataset；GitHub 仓库未标明许可证；原始论文 [@dolatabadi2017; @zhi2018]）；IntelliRehabDS（IRDS，Zenodo：https://doi.org/10.5281/zenodo.4610859，CC BY 4.0 许可 [@miron2021]）；NTU 重复运动捕捉数据集（Zenodo：https://doi.org/10.5281/zenodo.6075092 [@jatesiktat2022]）。本研究全部分析代码、经核验的统计汇总（*manuscript_verified_numbers.json* 与 *d9_\*.csv*）、盲法审查工具、去标识化评分记录及版本控制分析计划（*ANALYSIS_PLAN.md*，锁版提交 721707c、c010045 与 8e330cd）均已在 GitHub（https://github.com/sengyuxvc/stroke-compensation-transfer-eval）开源，并归档于 Zenodo（v1.1.0 DOI：https://doi.org/10.5281/zenodo.24652024；全版本 Concept DOI：https://doi.org/10.5281/zenodo.24644340）。
 
 ## 利益冲突
 
