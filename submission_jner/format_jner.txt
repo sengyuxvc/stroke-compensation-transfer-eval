@@ -1,0 +1,46 @@
+# JNER / BMC Springer Nature Submission Format (derived from built-in en-nature preset)
+# Double-spaced body (line-spacing 2.0) for peer review, A4, 1-inch margins, Times New Roman, three-line tables.
+
+Paper: A4
+Margins: top 2.54cm bottom 2.54cm left 2.54cm right 2.54cm
+Font: Times New Roman
+Proofing Language: en-US
+
+Title: Times New Roman 16pt bold not-italic left line-spacing 1.5 space-before 0pt space-after 12pt indent 0
+Author: Times New Roman 11pt not-bold not-italic left line-spacing 1.5 space-before 0pt space-after 6pt indent 0
+Date: Times New Roman 11pt not-bold not-italic left line-spacing 1.5 space-before 0pt space-after 12pt indent 0
+Heading 1: Times New Roman 14pt bold not-italic left line-spacing 1.5 space-before 16pt space-after 6pt indent 0 keep-with-next
+Heading 2: Times New Roman 12pt bold not-italic left line-spacing 1.5 space-before 12pt space-after 4pt indent 0 keep-with-next
+Heading 3: Times New Roman 12pt bold not-italic left line-spacing 1.5 space-before 6pt space-after 0pt indent 0 keep-with-next
+Heading 4: Times New Roman 12pt not-bold italic left line-spacing 1.5 space-before 6pt space-after 0pt indent 0 keep-with-next
+
+Body Text: Times New Roman 12pt not-bold not-italic left line-spacing 2.0 space-before 0pt space-after 6pt indent 0
+First Paragraph: Times New Roman 12pt not-bold not-italic left line-spacing 2.0 space-before 0pt space-after 6pt indent 0
+Normal: Times New Roman 12pt not-bold not-italic left line-spacing 2.0 space-before 0pt space-after 6pt indent 0
+Block Text: Times New Roman 11pt not-bold not-italic left line-spacing 1.5 space-before 0pt space-after 6pt indent 0 left-indent 2chars
+Code: Consolas 10pt not-bold not-italic left line-spacing 1.0 space-before 0pt space-after 0pt indent 0
+Footnote: Times New Roman 9pt not-bold not-italic left line-spacing 1.0 space-before 0pt space-after 0pt indent 0
+
+Compact: Times New Roman 9pt not-bold not-italic left line-spacing 1.0 space-before 0pt space-after 0pt indent 0
+Table: center three-line border-top 1pt border-bottom 1pt border-header 0.5pt valign center
+Table Header: Times New Roman 9pt bold not-italic center line-spacing 1.0 space-before 0pt space-after 0pt indent 0 repeat-header
+Table Caption: Times New Roman 10.5pt bold not-italic left line-spacing 1.5 space-before 8pt space-after 4pt indent 0 keep-with-next
+Table Note: Times New Roman 9.5pt not-bold italic left line-spacing 1.15 space-before 2pt space-after 8pt indent 0
+Figure: Times New Roman 11pt not-bold not-italic center line-spacing 1.0 space-before 8pt space-after 2pt indent 0 keep-with-next
+Image Caption: Times New Roman 10.5pt not-bold not-italic left line-spacing 1.35 space-before 4pt space-after 10pt indent 0
+
+Abstract Title: Times New Roman 13pt bold not-italic left line-spacing 1.5 space-before 12pt space-after 6pt indent 0 no-toc no-header
+Abstract: Times New Roman 12pt not-bold not-italic left line-spacing 2.0 space-before 0pt space-after 6pt indent 0
+Keywords: Times New Roman 11pt not-bold not-italic left line-spacing 1.5 space-before 4pt space-after 12pt indent 0
+
+References Title: Times New Roman 14pt bold not-italic left line-spacing 1.5 space-before 16pt space-after 6pt indent 0 keep-with-next join-toc join-header
+Bibliography: Times New Roman 10.5pt not-bold not-italic left line-spacing 1.25 space-before 0pt space-after 3pt hanging-indent 0.35in
+
+Page Number: decimal start 1
+Footer: Times New Roman 9pt not-bold not-italic center line-spacing 1.0 space-before 0pt space-after 0pt indent 0
+Footer Content: {page}
+
+TOC Heading: Times New Roman 14pt bold not-italic left line-spacing 1.5 space-before 12pt space-after 12pt indent 0 keep-with-next
+TOC 1: Times New Roman 12pt bold not-italic left line-spacing 1.5 space-before 0pt space-after 0pt indent 0 left-indent 0chars
+TOC 2: Times New Roman 12pt not-bold not-italic left line-spacing 1.5 space-before 0pt space-after 0pt indent 0 left-indent 1chars
+TOC 3: Times New Roman 12pt not-bold not-italic left line-spacing 1.5 space-before 0pt space-after 0pt indent 0 left-indent 2chars
