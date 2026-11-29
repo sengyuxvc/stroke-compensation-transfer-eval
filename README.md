@@ -25,11 +25,11 @@ Place the extracted public datasets under `data/raw/` (raw data are not redistri
 
 ```text
 rehab_assessment/
-├── ANALYSIS_PLAN.md                         # Version-controlled analysis plan (v1.4) & deviations D1–D7
+├── ANALYSIS_PLAN.md                         # Version-controlled analysis plan & deviations D1–D7
 ├── CURRENT_RESULTS_SUMMARY.md               # Synchronized numerical results summary
 ├── MANUSCRIPT_FULL_DRAFT.md                 # Complete JNER-ready English manuscript draft (STARD 2015 + TRIPOD+AI)
-├── MANUSCRIPT_STARD_METHODS_DRAFT.md        # Standalone STARD 2015 Methods draft
 ├── RESEARCH_PROGRESS_AND_ROADMAP.md         # Current status & pre-submission checklist
+├── ZENODO_UPLOAD_GUIDE.md                   # Ready-to-paste Zenodo metadata & archiving checklist
 ├── configs/
 │   └── skeleton_schema.py                   # Kinect v2 21/25-joint schema & anatomical graph edges
 ├── src/
@@ -41,13 +41,14 @@ rehab_assessment/
 │   ├── run_trsp_locked_study.py             # Primary TRSP zero-shot, 9-fold LOSO, leakage audit & locked_trsp_params.json
 │   ├── run_irds_external_validation.py      # External Validation 1 (IRDS 15 patients) + Supplementary internal audit
 │   ├── run_ntu_external_validation.py       # External Validation 2 (NTU 02Kinect+IMU known-groups comparison)
-│   ├── run_round4_analyses_and_figures.py   # Indicator-specific artifact & ±0.5 s boundary sensitivity, JSON export & Figs 1–5/S1
+│   ├── run_round4_analyses_and_figures.py   # Indicator-specific artifact & ±0.5 s boundary sensitivity, JSON export & Figs 2–6/S1
+│   ├── generate_stard_flowchart.py          # Renders Fig 1 (STARD 2015 participant & data flow diagram)
 │   ├── generate_clinical_audit_clips.py     # Renders 24 blinded 3-view stick-figure GIFs & sealed answer key
 │   ├── blinded_audit_webapp.py              # Zero-dependency local blinded rating web app (isolated Rater 1 / Rater 2)
 │   └── score_clinical_audit.py              # Unblinds completed ratings, computes Cohen's kappa & artifact stratification
 └── outputs/
     ├── tables/                              # All locked CSV tables + manuscript_verified_numbers.json
-    ├── figures/                             # Publication figures: fig1–fig5 + figS1
+    ├── figures/                             # Publication figures: fig_stard_flow + fig1–fig5 + figS1
     └── clinical_audit/                      # 24 blinded GIFs, CLINICAL_RATER_MANUAL.md, rating sheet & answer key
 ```
 
