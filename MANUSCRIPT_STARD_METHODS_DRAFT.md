@@ -93,8 +93,8 @@ All analyses were executed in Python `3.13.9` with `NumPy 2.1.3`, `SciPy 1.15.3`
 
 ## PART III. Ethics, Data & Code Availability, and Author Contributions
 
-### Ethics Statement
-This study performed secondary analysis exclusively on three publicly available, de-identified human motion datasets (TRSP, IntelliRehabDS, and NTU Repetitive Motion Capture). All original data collections received institutional ethics approval and written informed consent as reported in their primary publications. Because only publicly available, non-identifiable datasets were analyzed without new participant recruitment or intervention, this secondary evaluation qualifies for Institutional Review Board (IRB) exemption / waived review per institutional policy *(confirm local hospital IRB exemption filing number prior to submission)*.
+### Ethics Approval and Consent to Participate
+Not applicable. This study performed secondary analysis exclusively on three publicly available, fully de-identified datasets (TRSP, IntelliRehabDS, and NTU Repetitive Motion Capture), whose original data collections obtained institutional ethical approval (including NTU IRB-2018-03-036) and participant informed consent as reported in their primary publications. No new human participant recruitment or clinical intervention was conducted, and institutional ethics review was therefore not required.
 
 ### Data and Code Availability
 - **TRSP**: Dolatabadi et al., PervasiveHealth 2017, doi:`10.1145/3154862.3154925` (open release / Kaggle).

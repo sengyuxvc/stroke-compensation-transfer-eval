@@ -248,8 +248,8 @@ Future automated compensation monitoring studies should: (1) collect multi-cente
 
 ## 5. Declarations
 
-### Ethics Statement
-This study performed secondary analysis exclusively on three publicly available, de-identified datasets (TRSP, IRDS, and NTU Repetitive Motion Capture [NTU IRB-2018-03-036]), each collected under institutional ethical approval and participant informed consent in their original publications. Because only publicly available, non-identifiable data were analyzed without new human recruitment or intervention, this secondary evaluation qualifies for Institutional Review Board exemption *(insert local hospital IRB exemption filing number prior to submission)*.
+### Ethics Approval and Consent to Participate
+Not applicable. This study performed secondary analysis exclusively on three publicly available, fully de-identified datasets (TRSP, IntelliRehabDS, and NTU Repetitive Motion Capture), whose original data collections obtained institutional ethical approval (including Nanyang Technological University Institutional Review Board approval IRB-2018-03-036 for NTU) and participant informed consent as reported in their primary publications. No new human participant recruitment or clinical intervention was conducted, and institutional ethics review was therefore not required.
 
 ### Data and Code Availability
 All datasets are publicly accessible: TRSP (doi:10.1145/3154862.3154925), IRDS (Zenodo doi:10.5281/zenodo.4610859), and NTU (Zenodo doi:10.5281/zenodo.6075092). All code, verified metrics (*manuscript_verified_numbers.json*), blinded audit tools, and the version-controlled analysis plan (*ANALYSIS_PLAN.md*, commits 721707c and c010045) will be published on GitHub, archived on Zenodo with a persistent DOI, and mirrored on OSF prior to submission.
