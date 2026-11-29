@@ -39,15 +39,10 @@ def draw_arrow(ax, x1, y1, x2, y2, color="#475569"):
 
 
 def main() -> None:
-    fig, ax = plt.subplots(figsize=(14.5, 7.6), dpi=280)
+    fig, ax = plt.subplots(figsize=(14.5, 7.2), dpi=280)
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
-
-    fig.suptitle(
-        "STARD 2015 Participant and Data Selection Flow Across the Three Public Rehabilitation Cohorts",
-        fontsize=12.5, fontweight="bold", y=0.965, color="#0F172A",
-    )
 
     cols = [0.175, 0.50, 0.825]
     headers = [
@@ -56,7 +51,7 @@ def main() -> None:
         ("COHORT 3 (EXTERNAL VALIDATION 2)\nNTU Repetitive Mocap (Jatesiktat 2022)", "#7C2D12", "#FFF7ED"),
     ]
     for cx, (htxt, ec, fc) in zip(cols, headers):
-        draw_box(ax, cx, 0.885, 0.295, 0.08, htxt, fc=fc, ec=ec, lw=1.6, fontsize=8.8, bold_first=True, tc=ec)
+        draw_box(ax, cx, 0.925, 0.295, 0.085, htxt, fc=fc, ec=ec, lw=1.6, fontsize=8.8, bold_first=True, tc=ec)
 
     # --- COLUMN 1: TRSP ---
     c1 = cols[0]
@@ -105,21 +100,21 @@ def main() -> None:
              fc="#FEF2F2", ec="#DC2626", tc="#7F1D1D", bold_first=True)
     draw_arrow(ax, c3, 0.528, c3, 0.465)
     draw_box(ax, c3, 0.395, 0.29, 0.13,
-             "02Kinect+IMU Healthy pureNormal\n12 subjects (age 25–59 yrs; 7 F)\nRetained from 324 → 228 total sessions\n(30.0 Hz from kTime timestamps)",
+             "02Kinect+IMU Healthy pureNormal\n12 subjects (age 25–59 yrs; 7 F)\nNormal-pace & varied-pace trials\n(30.0 Hz from kTime timestamps)",
              fc="#F1F5F9", ec="#475569", bold_first=True)
     draw_arrow(ax, c3, 0.33, c3, 0.265)
     draw_box(ax, c3, 0.155, 0.29, 0.21,
-             "ExtVal 2: Known-Groups (N = 26)\n14 stroke (44–86 yrs) vs 12 healthy\n228 sessions across 4 tasks\n• 3 pre-locked primary indicators (c010045)\n• Threshold-free 95th-pct excursions\n• Cliff's δ + MWU + Holm adj. (N=26)",
+             "ExtVal 2: Known-Groups (N = 26)\n14 stroke (44–86 yrs) vs 12 healthy\nRetained 228 / 324 total sessions\n• 3 pre-locked primary indicators (c010045)\n• Threshold-free 95th-pct excursions\n• Cliff's δ + MWU + Holm adj. (N=26)",
              fc="#FFEDD5", ec="#C2410C", lw=1.5, tc="#7C2D12", bold_first=True)
 
     fig.text(
-        0.5, 0.012,
+        0.5, 0.010,
         "Note: All analyses used exclusively publicly available, de-identified datasets (zero synthetic data).\n"
         "IRDS ID 208 is absent from the published archive; excluding interrupted Subject 217 yields the 15 complete patients (29 subjects) reported by Miron et al. (2021).",
         ha="center", fontsize=8.0, color="#334155",
     )
-    out = PROJECT_ROOT / "outputs/figures/fig_stard_flow.png"
-    plt.tight_layout(rect=[0.0, 0.055, 1.0, 0.94])
+    out = PROJECT_ROOT / "outputs/figures/Figure1_stard_flow.png"
+    plt.tight_layout(rect=[0.0, 0.055, 1.0, 0.99])
     plt.savefig(out, dpi=280)
     plt.close()
     print(f"[Saved] {out}")

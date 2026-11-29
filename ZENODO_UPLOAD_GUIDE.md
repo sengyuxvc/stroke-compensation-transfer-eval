@@ -4,11 +4,15 @@
 
 ---
 
-## 一、待上传文件（已为您自动打包生成）
+## 一、待上传文件（已为您自动打包生成，严格不含文稿草稿与第三方原始数据）
 
 - **干净发布压缩包**：`/Volumes/MacData/anti/rehab_assessment_zenodo_v1.0.0.zip`
-  - 包含：完整 `src/`、`scripts/`、`configs/`、`outputs/tables/`、`outputs/figures/`、`outputs/clinical_audit/`（含 `CLINICAL_RATER_MANUAL.md`）、`ANALYSIS_PLAN.md`、`README.md`、`MANUSCRIPT_FULL_DRAFT.md`、`CURRENT_RESULTS_SUMMARY.md` 及 `LICENSE`（MIT）
-  - **已排除**：`data/raw/`（原始第三方数据）、`__pycache__/`、`.DS_Store`、任何旧版/合成文件
+  - **包含**：完整 `src/`、`scripts/`、`configs/`、`outputs/tables/`、`outputs/figures/`（按正文统一命名 `Figure1`–`Figure6` + `FigureS1`）、`outputs/clinical_audit/`（含 `CLINICAL_RATER_MANUAL.md` 与 `blinded_rating_sheet.csv`）、`ANALYSIS_PLAN.md`（v1.4）、`README.md` 及 `LICENSE`（MIT）
+  - **已明确排除**：`data/raw/`（第三方原始数据）、`MANUSCRIPT_FULL_DRAFT.md`、`CURRENT_RESULTS_SUMMARY.md`、`RESEARCH_PROGRESS_AND_ROADMAP.md`、`ZENODO_UPLOAD_GUIDE.md`、`__pycache__/`、`.DS_Store`
+  - **上传前手动补入项**：请把两位评分者（Rater 1、Rater 2）分开提交的**去标识化原始带时间戳评分记录**放入 `outputs/clinical_audit/` 后重新打包（或一并拖入 Zenodo 上传框）。
+
+> ⚠️ **先预留 DOI，暂勿点 Publish！**  
+> 在 Zenodo 新建草稿点击 **"Get a DOI now!"（Reserve DOI）** 即可先拿到正式 DOI 写入论文；待三位作者全部通读终稿并确认同意后再点击 **Publish**（Zenodo 发布后文件与 DOI 均不可再修改，Publication date 请届时改为实际发布当天日期）。
 
 ---
 

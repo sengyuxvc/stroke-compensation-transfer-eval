@@ -1,10 +1,10 @@
-# Version-Controlled Statistical & Biomechanical Analysis Plan (v1.3 – Final Round-4 Methodological Update)
+# Version-Controlled Statistical & Biomechanical Analysis Plan (v1.4 – Final Submission Sync)
 
 > **Working Title**: *Detectors tuned on simulated compensation transfer poorly to spontaneous compensation after stroke: a leakage-controlled, multi-cohort evaluation*  
 > **Version-Controlled Lock Commits** *(note: local Git commits document chronological analysis locking and will be mirrored to GitHub + archived on Zenodo for third-party DOI timestamping and uploaded to OSF; not claimed as formal third-party pre-registration)*:
 > - `721707c32861413b937cb464a0d5de683172283c` (`721707c`): v1.0 locked prior to IRDS External Validation 1  
 > - `c010045865730b219350b512fa1a6e601e84d663` (`c010045`): v1.1 locked prior to NTU External Validation 2  
-> **v1.3 Update Date**: 2026-11-28 (Adds indicator-specific & non-circular jump-only artifact rules, ±0.5 s label-boundary tolerance sensitivity, clinical audit artifact stratification & pre-rating calibration SOP, and exact auto-exported software versions)
+> **v1.4 Update Date**: 2026-11-29 (Updates Section 4.6 to document actual blinded rating by two co-author rehabilitation physicians [C.L., J.C.] with blinding/custody handled exclusively by Y.S.; removes unused pre-rating calibration wording; logs Deviation D8)
 
 ---
 
@@ -64,14 +64,14 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
    - Recompute `NoComp Alarm Time%` and `FA/min` after excluding alarm frames/episodes falling within a pre-specified **`±0.5 s` (`±15` frames)** tolerance collar around annotated events of the same class, separating narrow annotation-boundary spillover from true distant false alarms.
 5. **Post-Hoc Sensitivity 3 — Construct-Validity Check for Seated Trunk Rotation**:
    - Kinect skeletons lack a scapula-independent direct measure of axial thoracic rotation (seated hips suffer occlusion/drift). As an exploratory contrast, we evaluate a scapula-free midline spine coronal-tilt proxy (`SpineBase → SpineShoulder`, measuring coronal shift rather than true axial twist) under the identical healthy-only pipeline.
-6. **Post-Hoc Blinded Two-Therapist Clinical Audit (24 Clips)**:
+6. **Post-Hoc Blinded Clinical Audit (24 Clips)**:
    - Sample 12 longest `NoComp` false alarms (4/class, $\le 2$/patient/class) + 12 ground-truth true positives (4/class) rendered as synchronized 3-view stick-figure GIFs (`CLIP_001`–`CLIP_024`, zero labels/IDs/alarms).
-   - **Blinded Rating Procedure**: Executed independently by two rehabilitation therapists who had no involvement in prior computational analyses and had not viewed any study results or figures, using an isolated local web UI (`scripts/blinded_audit_webapp.py`) and standardized instruction manual (`CLINICAL_RATER_MANUAL.md`).
-   - **Unblinding & Artifact Stratification**: Compute Cohen's $\kappa$ (binary & 4-class), report both all `n=24` clips and sensitivity excluding any dual-flagged ungradable artifact clips (`CLIP_004`), stratify consensus rates by overlap with indicator-specific artifact zones, report positive-control confirmation alongside false-alarm confirmation to assess stick-figure readability and reference-label reliability, and interpret the consensus compensation rate in `FalseAlarm` clips strictly as an **upper-bound estimate of label-omission contribution** (never extrapolated to total alarm time or used to recompute primary false-alarm rates).
+   - **Blinded Rating Procedure**: Clip sampling, rendering, blinding, and custody of `SEALED_ANSWER_KEY.csv` were handled exclusively by Y.S. Two co-author rehabilitation physicians (C.L., The Central Hospital of Wuhan, 2 yrs experience; J.C., Xiangyang Hospital of Traditional Chinese Medicine, 3 yrs experience) rated all 24 clips independently of each other using an isolated local web UI (`scripts/blinded_audit_webapp.py`) and standardized instruction manual (`CLINICAL_RATER_MANUAL.md`), with no access to study results, figures, dataset labels, or algorithm outputs prior to completing ratings.
+   - **Unblinding & Artifact Stratification**: Compute Cohen's $\kappa$ (binary & 4-class), report both all `n=24` clips and sensitivity excluding any dual-flagged ungradable artifact clips (`CLIP_004`), stratify consensus rates by overlap with indicator-specific artifact zones, report positive-control confirmation alongside false-alarm confirmation to assess stick-figure readability and reference-label reliability, and interpret the consensus compensation rate in `FalseAlarm` clips strictly as an **upper-bound estimate for the longest false-alarm episodes** (never extrapolated to total alarm time or used to recompute primary false-alarm rates).
 
 ---
 
-## 5. Protocol Deviations Log (D1–D7)
+## 5. Protocol Deviations Log (D1–D8)
 
 | ID | Date | Deviation | Rationale & Handling |
 | :--- | :--- | :--- | :--- |
@@ -82,3 +82,4 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
 | **D5** | 2026-11-28 | Added `PreActive%`, post-onset latency, `NoComp Alarm Time%`, trivial baselines, median per-patient AUC; removed IRDS sample-level MWU $p$-values | Added after inspecting Round-1 TRSP outputs to eliminate continuous-alarm artifacts and ensure subject-level independence; distinguished with `‡` from `721707c` locked metrics. |
 | **D6** | 2026-11-28 | Added Holm–Bonferroni multiplicity adjustment (NTU & IRDS), post-hoc tracking-artifact and midline-proxy sensitivity analyses, and post-hoc blinded clinical audit | Added per Round-3 review without altering locked primary endpoints or thresholds. |
 | **D7** | 2026-11-28 | Refined artifact removal to be **indicator-specific** with non-circular `Jump-Only` control; added label-boundary offset & `±0.5 s` tolerance sensitivity and clinical audit artifact stratification | Added per Round-4 review after Fig S1 showed shoulder-only artifacts erroneously removed clean `P08` `LnFwr` events and Fig 2B revealed ~0.3–0.5 s boundary spillover. |
+| **D8** | 2026-11-29 | Documented actual clinical audit raters as two co-author rehabilitation physicians (C.L., 2 yrs; J.C., 3 yrs) rather than external raters, with blinding/key custody handled exclusively by Y.S., and removed unused pre-rating calibration wording | Recorded transparently upon verifying rater identities, credentials, non-exposure prior to rating, and separate timestamped rating logs on 2026-11-29. |

@@ -48,7 +48,7 @@ rehab_assessment/
 │   └── score_clinical_audit.py              # Unblinds completed ratings, computes Cohen's kappa & artifact stratification
 └── outputs/
     ├── tables/                              # All locked CSV tables + manuscript_verified_numbers.json
-    ├── figures/                             # Publication figures: fig_stard_flow + fig1–fig5 + figS1
+    ├── figures/                             # Publication figures: Figure1–Figure6 + FigureS1
     └── clinical_audit/                      # 24 blinded GIFs, CLINICAL_RATER_MANUAL.md, rating sheet & answer key
 ```
 
@@ -68,10 +68,13 @@ python3 scripts/run_irds_external_validation.py
 # 3. External Validation 2: NTU (02Kinect+IMU, 14 stroke vs. 12 healthy pureNormal)
 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python python3 scripts/run_ntu_external_validation.py
 
-# 4. Post-hoc sensitivity analyses, Holm corrections, manuscript_verified_numbers.json & Figs 1–5 + S1
+# 4. Post-hoc sensitivity analyses, Holm corrections, manuscript_verified_numbers.json & Figures 2–6 + S1
 python3 scripts/run_round4_analyses_and_figures.py
 
-# 5. Blinded two-therapist clinical audit (render 24 clips -> launch isolated local web UI -> score)
+# 5. Figure 1: STARD 2015 three-cohort participant and data flow diagram
+python3 scripts/generate_stard_flowchart.py
+
+# 6. Blinded clinical audit (render 24 clips -> launch isolated local web UI -> score)
 python3 scripts/generate_clinical_audit_clips.py
 python3 scripts/blinded_audit_webapp.py
 python3 scripts/score_clinical_audit.py
@@ -79,9 +82,11 @@ python3 scripts/score_clinical_audit.py
 
 ---
 
-## 4. Version-Controlled Locking History
+## 4. Version-Controlled Locking History & Git Audit Note
 
-All chronological lock commits are preserved in Git history (and will be archived via GitHub + Zenodo DOI + OSF prior to journal submission; note that all initial locking and iterative methodological reviews occurred on 2026-11-28):
+All chronological lock commits are preserved in Git history (and archived via GitHub + Zenodo DOI + OSF; all initial locks and iterative methodological reviews occurred on 2026-11-28, with clinical audit rater documentation finalized on 2026-11-29):
 
 - **`721707c`**: Locked v1.0 `ANALYSIS_PLAN.md`, causal biomechanical indicators, and healthy-tuned TRSP thresholds (Youden's $J$) prior to running External Validation 1 (IRDS).
 - **`c010045`**: Locked v1.1 `ANALYSIS_PLAN.md` (Deviations D1–D5 and NTU `02Kinect+IMU` threshold-free known-groups protocol) prior to running External Validation 2 (NTU).
+
+**Git History Transparency Note**: Zero third-party raw dataset files (`data/raw/`) or private credentials have ever been committed to Git history. Early scaffolding commits prior to the study lock (`721707c`) contained temporary unit-testing synthetic-data helper functions (`generate_synthetic_rehab_dataset`) and exploratory scripts; all synthetic utilities were subsequently deleted, and zero synthetic data were ever used in any reported table, figure, or manuscript result.

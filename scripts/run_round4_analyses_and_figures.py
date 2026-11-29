@@ -497,7 +497,7 @@ def main() -> None:
         ha="center", fontsize=8.2, color="#334155",
     )
     plt.tight_layout(rect=[0.0, 0.11, 1.0, 0.93])
-    plt.savefig(figs_dir / "fig1_trsp_zeroshot_auc_comparison.png", dpi=260)
+    plt.savefig(figs_dir / "Figure2_trsp_zeroshot_auc_and_operating_space.png", dpi=260)
     plt.close()
 
     # --- FIG 2: Failure Case (P03 ShElev) vs Success Case (P04 TrRot) + Merged Legend ---
@@ -550,7 +550,7 @@ def main() -> None:
     fig.legend(handles=merged_handles, loc="lower center", ncol=5, fontsize=8.5, frameon=True, bbox_to_anchor=(0.5, 0.015))
     fig.suptitle("Illustrative Artifact-Free Stroke Patient Timelines: Failure vs. Success Cases", fontsize=12, y=0.97)
     plt.tight_layout(rect=[0.0, 0.075, 1.0, 0.94])
-    plt.savefig(figs_dir / "fig2_trsp_patient_case_timeline.png", dpi=260)
+    plt.savefig(figs_dir / "Figure3_trsp_failure_vs_success_timelines.png", dpi=260)
     plt.close()
 
     # --- FIG 3: Post-Hoc Amplitude Comparison (Clean P05/P08 labels on right) ---
@@ -627,7 +627,7 @@ def main() -> None:
         ha="center", fontsize=8.3, color="#334155",
     )
     plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.93])
-    plt.savefig(figs_dir / "fig3_posthoc_amplitude_comparison.png", dpi=260)
+    plt.savefig(figs_dir / "Figure4_posthoc_amplitude_comparison.png", dpi=260)
     plt.close()
 
     # --- FIG 4: Threshold Tradeoff with Panel Sample Sizes + Indicator-Specific Artifact-Removed Overlay ---
@@ -678,7 +678,7 @@ def main() -> None:
     axes[0].set_ylabel("Event Detection Rate (≥10 frames)", fontsize=9.5)
     fig.suptitle("Post-Hoc Exploratory: Event Detection vs. NoComp False-Alarm Burden Across Thresholds (Stroke Patients P01–P09)", fontsize=11.5, y=0.98)
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.93])
-    plt.savefig(figs_dir / "fig4_posthoc_threshold_tradeoff.png", dpi=260)
+    plt.savefig(figs_dir / "Figure5_posthoc_threshold_tradeoff.png", dpi=260)
     plt.close()
 
     # --- FIG 5: NTU Known Groups with Age & Speed Confounder Note ---
@@ -717,7 +717,7 @@ def main() -> None:
         ha="center", fontsize=8.3, color="#334155",
     )
     plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.92])
-    plt.savefig(figs_dir / "fig5_ntu_known_groups.png", dpi=260)
+    plt.savefig(figs_dir / "Figure6_ntu_known_groups.png", dpi=260)
     plt.close()
 
     # --- FIG S1: P08 Tracking Artifact (Explicitly noting shoulder-only artifact; LnFwr unaffected) ---
@@ -764,7 +764,7 @@ def main() -> None:
         ha="center", fontsize=8.3, color="#334155",
     )
     plt.tight_layout(rect=[0.0, 0.048, 0.99, 0.94])
-    plt.savefig(figs_dir / "figS1_p08_tracking_artifact.png", dpi=260)
+    plt.savefig(figs_dir / "FigureS1_p08_tracking_artifact.png", dpi=260)
     plt.close()
 
     print("\n[Done] Round-4 sensitivity analyses, audit stratification, verified numbers JSON, and Figs 1-5/S1 complete!")
