@@ -6,7 +6,7 @@ link-citations: true
 
 %% Title Additional file 1: Supplementary Material
 
-%% Author **Article title:** Threshold calibration cannot rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, patient-level calibration, and alarm burden\
+%% Author **Article title:** Brief patient-level threshold calibration did not rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, single-clip calibration, and alarm burden\
 **Authors:** Can Liu¹, Jinkui Cao², Yu Sheng³,⁴*\
 **Journal:** *Journal of NeuroEngineering and Rehabilitation*
 

@@ -490,14 +490,13 @@ def main() -> None:
         handles_all, labels_all, loc="lower center", ncol=7, frameon=True,
         fontsize=8.5, bbox_to_anchor=(0.5, 0.045)
     )
-    fig.suptitle("TRSP Primary Endpoint: Zero-Shot Transfer From Healthy Demonstrations to 9 Stroke Patients", fontsize=12.5, y=0.97)
     fig.text(
         0.5, 0.008,
         "*ShElev CI is exploratory (n=3 positive patients). †LnFwr has 2 positive patients (P05, P08); CIs omitted (descriptive only). High AUC does not imply clinical usability (Panel B).",
         ha="center", fontsize=8.2, color="#334155",
     )
-    plt.tight_layout(rect=[0.0, 0.11, 1.0, 0.93])
-    plt.savefig(figs_dir / "Figure2_trsp_zeroshot_auc_and_operating_space.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.11, 1.0, 0.99])
+    plt.savefig(figs_dir / "Figure2_trsp_zeroshot_auc_and_operating_space.png", dpi=300)
     plt.close()
 
     # --- FIG 2: Failure Case (P03 ShElev) vs Success Case (P04 TrRot) + Merged Legend ---
@@ -548,9 +547,8 @@ def main() -> None:
         plt.Line2D([0], [0], marker="v", color="w", markerfacecolor="#DC2626", markersize=7, label="Causal alarm (≥5 frames)"),
     ]
     fig.legend(handles=merged_handles, loc="lower center", ncol=5, fontsize=8.5, frameon=True, bbox_to_anchor=(0.5, 0.015))
-    fig.suptitle("Illustrative Artifact-Free Stroke Patient Timelines: Failure vs. Success Cases", fontsize=12, y=0.97)
-    plt.tight_layout(rect=[0.0, 0.075, 1.0, 0.94])
-    plt.savefig(figs_dir / "Figure3_trsp_failure_vs_success_timelines.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.075, 1.0, 0.99])
+    plt.savefig(figs_dir / "Figure3_trsp_failure_vs_success_timelines.png", dpi=300)
     plt.close()
 
     # --- FIG 3: Post-Hoc Amplitude Comparison (Clean P05/P08 labels on right) ---
@@ -620,14 +618,13 @@ def main() -> None:
         ax.legend(loc="upper left", fontsize=8)
         ax.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Post-Hoc Exploratory: Healthy Scripted vs. Stroke Patient Spontaneous Amplitudes (Boxes = Frames, Dots = Per-Subject Medians)", fontsize=11.2, y=0.97)
     fig.text(
         0.5, 0.012,
         "Note: LnFwr patient spontaneous frames come from 2 patients only (P05: +0.80° vs P08: +8.00°). Patient NoComp upper whisker exceeds healthy LnFwr threshold (~15°), contributing to false alarms.",
         ha="center", fontsize=8.3, color="#334155",
     )
-    plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.93])
-    plt.savefig(figs_dir / "Figure4_posthoc_amplitude_comparison.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.99])
+    plt.savefig(figs_dir / "Figure4_posthoc_amplitude_comparison.png", dpi=300)
     plt.close()
 
     # --- FIG 4: Threshold Tradeoff with Panel Sample Sizes + Indicator-Specific Artifact-Removed Overlay ---
@@ -676,9 +673,8 @@ def main() -> None:
         ax.grid(alpha=0.25)
         ax.legend(loc="lower right", fontsize=7.6)
     axes[0].set_ylabel("Event Detection Rate (≥10 frames)", fontsize=9.5)
-    fig.suptitle("Post-Hoc Exploratory: Event Detection vs. NoComp False-Alarm Burden Across Thresholds (Stroke Patients P01–P09)", fontsize=11.5, y=0.98)
-    plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.93])
-    plt.savefig(figs_dir / "Figure5_posthoc_threshold_tradeoff.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.99])
+    plt.savefig(figs_dir / "Figure5_posthoc_threshold_tradeoff.png", dpi=300)
     plt.close()
 
     # --- FIG 5: NTU Known Groups with Age & Speed Confounder Note ---
@@ -710,14 +706,13 @@ def main() -> None:
         ax.set_ylabel("Subject-Median 95th-Pct Excursion (°)", fontsize=9.2)
         ax.set_title(f"{title}\nCliff's δ = {row['Cliffs_Delta_95CI']}\np={row['Subject_MWU_p']:.4f} (Holm p={row['Holm_p_3Primary']:.4f})", fontsize=9.2)
         ax.grid(axis="y", alpha=0.25)
-    fig.suptitle("External Validation 2 (NTU 02Kinect+IMU): Threshold-Free Causal-Baseline Excursion (14 Stroke vs 12 Healthy)", fontsize=11.5, y=0.97)
     fig.text(
         0.5, 0.012,
         "Note: Groups are not age-matched (healthy 25–59 yrs vs. stroke 44–86 yrs) and may differ in movement speed/execution; known-groups differences cannot be attributed solely to stroke.",
         ha="center", fontsize=8.3, color="#334155",
     )
-    plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.92])
-    plt.savefig(figs_dir / "Figure6_ntu_known_groups.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.045, 1.0, 0.99])
+    plt.savefig(figs_dir / "Figure6_ntu_known_groups.png", dpi=300)
     plt.close()
 
     # --- FIG S1: P08 Tracking Artifact (Explicitly noting shoulder-only artifact; LnFwr unaffected) ---
@@ -756,15 +751,14 @@ def main() -> None:
         ax.grid(alpha=0.22)
         ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=True)
     axes[-1].set_xlabel("Time (seconds)", fontsize=10)
-    fig.suptitle("Supplementary Fig S1 (P08 – Rch_Fwr_Bck_L_2): Left-Shoulder Tracking Artifact (>7.6 s) Does Not Affect Spine-Only Forward Lean", fontsize=11.3, y=0.97)
     fig.text(
         0.5, 0.008,
         "Note: Sustained Kinect jump/lock (>7.6 s, yellow) occurs solely in ShoulderLeft (affecting ShElev & TrRot);\n"
         "LnFwr uses only SpineBase & SpineShoulder and tracks all 4 true lean peaks cleanly below the 9.32° healthy threshold.",
         ha="center", fontsize=8.3, color="#334155",
     )
-    plt.tight_layout(rect=[0.0, 0.048, 0.99, 0.94])
-    plt.savefig(figs_dir / "FigureS1_p08_tracking_artifact.png", dpi=260)
+    plt.tight_layout(rect=[0.0, 0.048, 0.99, 0.99])
+    plt.savefig(figs_dir / "FigureS1_p08_tracking_artifact.png", dpi=300)
     plt.close()
 
     print("\n[Done] Round-4 sensitivity analyses, audit stratification, verified numbers JSON, and Figs 1-5/S1 complete!")

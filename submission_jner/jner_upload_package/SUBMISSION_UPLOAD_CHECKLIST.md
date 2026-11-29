@@ -2,7 +2,7 @@
 
 **投稿系统**：[Journal of NeuroEngineering and Rehabilitation (SNAPP / Editorial Manager)](https://jneuroengrehab.biomedcentral.com/)  
 **论文类型**：Research Article（研究论著）  
-**最终标题**：*Threshold calibration cannot rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, patient-level calibration, and alarm burden*  
+**最终标题**：*Brief patient-level threshold calibration did not rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, single-clip calibration, and alarm burden*  
 **投稿包目录**：`/Volumes/MacData/anti/rehab_assessment/submission_jner/jner_upload_package/`
 
 ---
@@ -13,9 +13,9 @@
 | :--- | :--- | :--- |
 | **Cover Letter** | `00_Cover_Letter_JNER.docx` | 致主编投稿信（更新至新标题，重点呈现 D9 患者个体化校准与跨患者阈值评估结论、IRDS 混合人群说明、未一稿多投、全员同意、利益冲突与通讯作者信息） |
 | **Manuscript（Main Text）** | `01_Main_Manuscript_JNER.docx` | **主稿（已开启连续行号、不含内嵌图）**：标题页（含三位作者邮箱及 ORCID）+ 342词结构化摘要 + 8关键词 + 无编号标准章节（Background / Methods / Results / Discussion / Conclusions / Abbreviations / Declarations / Additional files / Figure legends / References）+ 5张可编辑三线表（Table 1, 2, 3A, 3B, 4）+ 6个原生 OMML 公式 + 34篇官方 `biomed-central.csl` 方括号参考文献（`[1]`, `[2,3]`） |
-| **Figure 1** | `figures/Figure1.png` | 独立高分辨主图（4060×2016 px，RGB，300 dpi，632 KB）— STARD 2015 三队列数据筛选与患者校准分流流程图 |
-| **Figure 2** | `figures/Figure2.png` | 独立高分辨主图（3900×1508 px，RGB，300 dpi，364 KB）— TRSP 健康模拟零样本迁移 ROC-AUC 与临床误报工作空间 |
-| **Figure 3** | `figures/Figure3.png` | 独立高分辨主图（3770×1378 px，RGB，300 dpi，275 KB）— 健康模拟 vs 卒中自发代偿幅值分布与基线重叠（含 P08 伪影标注） |
+| **Figure 1** | `figures/Figure1.png` | 独立高分辨主图（4500×2580 px，RGB，300 dpi，775 KB）— STARD 2015 三队列数据筛选与患者校准分流流程图 |
+| **Figure 2** | `figures/Figure2.png` | 独立高分辨主图（4500×1740 px，RGB，300 dpi，372 KB）— TRSP 健康模拟零样本迁移 ROC-AUC 与临床误报工作空间 |
+| **Figure 3** | `figures/Figure3.png` | 独立高分辨主图（4350×1590 px，RGB，300 dpi，292 KB）— 健康模拟 vs 卒中自发代偿幅值分布与基线重叠（含 P08 伪影标注） |
 | **Figure 4** | `figures/Figure4.png` | 独立高分辨主图（3932×1296 px，RGB，300 dpi，303 KB）— **【核心新增】** D9 患者个体化与跨患者阈值校准临床工作空间（含 C0 与 C1-free(Q95) 95% CI 及 Q99→Q95→Q90 扫描曲线） |
 | **Figure 5** | `figures/Figure5.png` | 独立高分辨主图（3445×2003 px，RGB，300 dpi，359 KB）— **【核心新增】** 患者校准时长剂量–效应曲线（3 s 至 Full 5.6–23.8 s；含 4 例 ≥15 s 子集及匹配子集 C0 参照线） |
 | **Additional file 1** | `02_Additional_file_1_Supplementary_Material.docx` | 补充材料合集：**4 张内嵌 300 dpi RGB 补充图**（Figure S1: P03/P04 时间序列；Figure S2: 阈值扫描权衡曲线；Figure S3: NTU 已知组别验证；Figure S4: P08 伪影诊断）+ **5 张补充表**（Table S1: ML/DL 超参数；Table S2: 事后机制敏感性与盲法审查；Table S3: IRDS 混合人群内 CV 与泄漏审计；Table S4A: D9 全部策略敏感性与冻结 ST-GCN Only；Table S4B: LnFwr CAL vs EVAL 分位数审计）+ **Supplementary Note S1**（Git 锁版与执行时间线逐字审计证据：`721707c`, `c010045`, `8e330cd`, `77abcf1`） |

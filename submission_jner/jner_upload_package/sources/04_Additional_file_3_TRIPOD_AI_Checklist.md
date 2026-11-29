@@ -1,6 +1,6 @@
 %% Title Additional file 3: TRIPOD+AI Checklist
 
-%% Author **Article title:** Threshold calibration cannot rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, patient-level calibration, and alarm burden\
+%% Author **Article title:** Brief patient-level threshold calibration did not rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, single-clip calibration, and alarm burden\
 **Authors:** Can Liu¹, Jinkui Cao², Yu Sheng³,⁴*\
 **Reference guideline:** Collins GS et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378.
 
