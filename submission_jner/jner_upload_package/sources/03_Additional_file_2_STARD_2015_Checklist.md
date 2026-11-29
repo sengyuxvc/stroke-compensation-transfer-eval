@@ -4,7 +4,7 @@
 **Authors:** Can Liu¹, Jinkui Cao², Yu Sheng³,⁴*\
 **Reference guideline:** Bossuyt PM et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527.
 
-%% Table Caption **Table S2-1.** Completed STARD 2015 diagnostic accuracy reporting checklist mapped to manuscript sections, tables, and figures.
+%% Table Caption **Additional file 2.** Completed STARD 2015 diagnostic accuracy reporting checklist mapped to manuscript sections, tables, and figures.
 
 | Section & Topic | No. | STARD 2015 Item | Reported in Section / Location |
 | :--- | :---: | :--- | :--- |
@@ -41,6 +41,6 @@
 | Discussion | 27 | Implications for practice, including the intended use and clinical role of the index test | Discussion: Transfer from simulated to spontaneous compensation; Recommendations for clinical translation; Conclusions |
 | Other information | 28 | Registration number and name of registry | Methods: Study design and version-controlled analysis plan (no formal third-party registry; version-controlled *ANALYSIS_PLAN.md* locked in Git commits 721707c & c010045, archived on GitHub & Zenodo DOI 10.5281/zenodo.24644341) |
 | Other information | 29 | Where the full study protocol can be accessed | Declarations: Availability of data and materials (*ANALYSIS_PLAN.md* on GitHub and Zenodo DOI 10.5281/zenodo.24644341) |
-| Other information | 30 | Sources of funding and other support; role of funders | Declarations: Funding (Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission, grant 2024QNXM048) |
+| Other information | 30 | Sources of funding and other support; role of funders | Declarations: Funding (Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission, grant 2024QNXM048; funder non-involvement statement included) |
 
 %% Table Note Exact manuscript section/table/figure locations are listed so the checklist remains invariant to Word pagination; authors may optionally add page/line numbers after final layout review.

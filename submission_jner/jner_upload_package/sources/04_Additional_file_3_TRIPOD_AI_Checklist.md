@@ -4,7 +4,7 @@
 **Authors:** Can Liu¹, Jinkui Cao², Yu Sheng³,⁴*\
 **Reference guideline:** Collins GS et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378.
 
-%% Table Caption **Table S3-1.** Completed TRIPOD+AI reporting checklist for supervised ML/DL comparator models and external validation analyses.
+%% Table Caption **Additional file 3.** Completed TRIPOD+AI reporting checklist for supervised ML/DL comparator models and external validation analyses.
 
 | Section & Topic | No. | TRIPOD+AI Item Summary | Reported in Section / Location |
 | :--- | :---: | :--- | :--- |
@@ -30,7 +30,7 @@
 | Fairness | 16 | Describe any subgroup/fairness analyses across sociodemographic or clinical groups | Methods: Data sources & Discussion: Limitations (per-patient AUC & age-mismatch confounding explicitly examined; small n = 9 TRSP precludes formal sex/age subgroup modeling) |
 | Model output | 17 | Specify how model outputs are used for clinical decision-making (thresholds, risk groups) | Methods: Index detectors & Evaluation endpoints (binary causal alarm debounce ≥5 frames with healthy-tuned Youden's *J* thresholds; clinical alarm-burden trade-off in Figure 2B & Figure 5) |
 | Open science | 18a | Provide details of protocol availability and registration | Methods: Study design (*ANALYSIS_PLAN.md* version-controlled in Git commits 721707c & c010045, hosted on GitHub and archived on Zenodo DOI 10.5281/zenodo.24644341; not a formal third-party registry) |
-| Open science | 18b | Report funding sources and role of funders | Declarations: Funding (Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission, grant 2024QNXM048) |
+| Open science | 18b | Report funding sources and role of funders | Declarations: Funding (Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission, grant 2024QNXM048; funder non-involvement statement included) |
 | Open science | 18c | Report conflicts of interest | Declarations: Competing interests (none declared) |
 | Open science | 18d | Report availability of study data and analysis code | Declarations: Availability of data and materials (public links/DOIs to TRSP, IRDS, NTU; GitHub repo & Zenodo DOI 10.5281/zenodo.24644341; software versions in Methods: Software environment) |
 | Patient & public involvement | 19 | Report whether patients or the public were involved in study design, conduct, or reporting | Not applicable (retrospective secondary methodological audit of de-identified public datasets without prospective patient recruitment) |

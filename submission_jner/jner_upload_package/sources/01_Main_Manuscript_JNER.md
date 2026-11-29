@@ -1,6 +1,6 @@
 ---
 bibliography: ../../references.bib
-csl: springer-vancouver.csl
+csl: ../../biomed-central.csl
 link-citations: true
 ---
 
@@ -13,7 +13,8 @@ link-citations: true
 ³ School of Basic Medical Sciences, Chengdu University of Traditional Chinese Medicine, No. 1166 Liutai Avenue, Wenjiang District, Chengdu 611137, Sichuan, China\
 ⁴ Department of Dermatology and Cosmetology, Chongqing Traditional Chinese Medicine Hospital (The First Affiliated Hospital of Chongqing University of Chinese Medicine), No. 6 Panxi Seventh Branch Road, Liangjiang New Area, Chongqing 400021, China
 
-%% Author *Corresponding author: Yu Sheng (shengyuxv@126.com)
+%% Author Author emails: Can Liu (13281125075@163.com); Jinkui Cao (18408254540@163.com); Yu Sheng (shengyuxv@126.com)\
+*Corresponding author: Yu Sheng (shengyuxv@126.com)
 
 %% Abstract Title Abstract
 
@@ -53,7 +54,7 @@ Three publicly available, de-identified 3D upper-limb rehabilitation datasets we
 
 **External validation cohort 1: IntelliRehabDS (IRDS)** [@miron2021]: Single-repetition Kinect v2 skeleton files from *Simplified/*. The raw archive contains 30 unique subject IDs (2,589 trials): 16 patient IDs (201–207 and 209–217; ID 208 is absent from the published archive) and 14 healthy control IDs (101–107 and 301–307). Following Miron et al. [@miron2021], Subject 217 (interrupted recording who stopped midway through the session; 61 trials) and CorrectLabel = 3 trials (12 ambiguous trials) were excluded, leaving the 29 analyzed subjects (15 complete rehabilitation patients [IDs 201–207 and 209–216] and 14 healthy controls) reported in the original paper. Primary external validation was restricted strictly to the 15 rehabilitation patients (1,110 trials: 596 correct, 514 incorrect; mean age 43 years; mixed neurological and orthopedic cohort comprising 5 stroke, 5 spinal cord injury, 1 brain injury, 1 other neurological condition, and 3 orthopedic/amputation cases per Miron et al. [@miron2021], Table 2). Healthy controls (n = 14, mean age 26 years, 1,406 trials with only 7 incorrect) were summarized descriptively and never pooled into validation AUC. Trial-level correctness (1 = correct, 2 = incorrect) was labeled independently by two independent annotators (reported initial inter-annotator agreement: 88%), after which 290 recordings were revisited by both annotators to reach a final label [@miron2021]; the source paper does not specify that the annotators were physiotherapists.
 
-**External validation cohort 2: NTU Repetitive Motion Capture dataset** [@jatesiktat2022]: Extracted upper-limb kinematic features from 26 subjects (14 stroke, 12 healthy) performing four repetitive movements (COMB, RECT, POUR, and TAP; exported protobuf filename code TAB), collected under Nanyang Technological University Institutional Review Board approval (IRB-2018-03-036). Auditing healthy recordings confirmed zero-valued *trunkFrontalTilt* channels in *01KinectAlone* and *03Marker-based*; per locked protocol (c010045), analysis used exclusively *02Kinect+IMU* (324 raw sessions across the 26 subjects; verified 30.0 Hz from *kTime* millisecond timestamps). Excluding 96 simulated-anomaly sessions (*mixAbnormal/*) recorded from the 12 healthy controls left 228 sessions across all 26 subjects: 14 right-arm-affected stroke survivors (*unhealthy/*; 6 men, 8 women; age 44–86 years; 13 chronic >6 months post-stroke, 1 subacute [NAH]; cohort-level Fugl-Meyer upper-extremity shoulder–elbow–coordination sub-score range 19–41/42 excluding wrist and hand, as documented in the repository *README.md* [@jatesiktat2022]) versus 12 healthy controls (*pureNormal/*; 5 men, 7 women; age 25–59 years). Inspection of *FeatureExport_pb2.py* and repository metadata confirmed that per-subject FMA scores are not released; consequently, External Validation 2 evaluated threshold-free known-groups construct validity (Deviation D4). Because the cohorts are not age-matched (25–59 vs. 44–86 years) and may differ in movement speed and execution style, between-group differences cannot be attributed solely to stroke.
+**External validation cohort 2: NTU Repetitive Motion Capture dataset** [@jatesiktat2022]: Extracted upper-limb kinematic features from 26 subjects (14 stroke, 12 healthy) performing four repetitive movements (COMB, RECT, POUR, and TAP; exported protobuf filename code TAB), collected under Nanyang Technological University Institutional Review Board approval (IRB-2018-03-036). Auditing healthy recordings confirmed zero-valued *trunkFrontalTilt* channels in *01KinectAlone* and *03Marker-based*; per locked protocol (c010045), analysis used exclusively *02Kinect+IMU* (324 raw sessions across the 26 subjects; verified 30.0 Hz from *kTime* millisecond timestamps). Excluding 96 simulated-anomaly sessions (*mixAbnormal/*) recorded from the 12 healthy controls left 228 sessions across all 26 subjects: 14 right-arm-affected stroke survivors (*unhealthy/*; 6 men, 8 women; age 44–86 years; 13 chronic >6 months post-stroke, 1 subacute [NAH]; cohort-level Fugl-Meyer upper-extremity shoulder–elbow–coordination sub-score range 19–41/42 excluding wrist and hand, as documented in the repository *README.md* [@jatesiktat2022]) versus 12 healthy controls (*pureNormal/*; 5 men, 7 women; age 25–59 years; comprising both normal-pace [*normal*] and varied-pace [*normalV*] non-anomalous trials). Inspection of *FeatureExport_pb2.py* and repository metadata confirmed that per-subject FMA scores are not released; consequently, External Validation 2 evaluated threshold-free known-groups construct validity (Deviation D4). Because the cohorts are not age-matched (25–59 vs. 44–86 years) and may differ in movement speed and execution style, between-group differences cannot be attributed solely to stroke.
 
 %% Table Caption **Table 1.** Baseline characteristics and reference standards across the three public cohorts.
 
@@ -274,7 +275,7 @@ The authors declare that they have no competing interests.
 
 ## Funding
 
-This work was supported by the Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission [grant number 2024QNXM048].
+This work was supported by the Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission [grant number 2024QNXM048]. The funder had no role in the study design, data analysis, interpretation, or writing of the manuscript.
 
 ## Authors' contributions
 

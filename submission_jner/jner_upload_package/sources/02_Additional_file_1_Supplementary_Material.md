@@ -1,6 +1,6 @@
 ---
 bibliography: ../../references.bib
-csl: springer-vancouver.csl
+csl: ../../biomed-central.csl
 link-citations: true
 ---
 
