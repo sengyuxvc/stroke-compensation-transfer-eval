@@ -1,0 +1,7 @@
+Class,Strategy,CAL_Post30_JumpFrames_Excluded,Base_NoComp_pct,JumpOnly_NoComp_pct,Base_Event_Det,JumpOnly_Event_Det,Base_Frame_F1,JumpOnly_Frame_F1
+ShElev,C1-free (Q95) [Jump-Only Pre-Cal],51,27.8,27.83,0.25,0.25,0.0326,0.0325
+ShElev,C1-unlabeled (Q95) [Jump-Only Pre-Cal],51,27.68,27.69,0.25,0.25,0.036,0.036
+TrRot,C1-free (Q95) [Jump-Only Pre-Cal],51,17.61,17.71,0.5833,0.5833,0.2186,0.2177
+TrRot,C1-unlabeled (Q95) [Jump-Only Pre-Cal],51,17.65,17.78,0.5833,0.5833,0.2189,0.2182
+LnFwr,C1-free (Q95) [Jump-Only Pre-Cal],82,40.47,40.57,1.0,1.0,0.0255,0.0255
+LnFwr,C1-unlabeled (Q95) [Jump-Only Pre-Cal],82,39.72,40.08,1.0,1.0,0.026,0.0257
