@@ -1,10 +1,11 @@
-# Version-Controlled Statistical & Biomechanical Analysis Plan (v1.4 – Final Submission Sync)
+# Version-Controlled Statistical & Biomechanical Analysis Plan (v1.5 – Patient-Level Calibration D9 Lock)
 
 > **Working Title**: *Detectors tuned on simulated compensation transfer poorly to spontaneous compensation after stroke: a leakage-controlled, multi-cohort evaluation*  
-> **Version-Controlled Lock Commits** *(note: local Git commits document chronological analysis locking and will be mirrored to GitHub + archived on Zenodo for third-party DOI timestamping and uploaded to OSF; not claimed as formal third-party pre-registration)*:
+> **Version-Controlled Lock Commits** *(note: local Git commits document chronological analysis locking and are mirrored to GitHub + archived on Zenodo; not claimed as formal third-party pre-registration)*:
 > - `721707c32861413b937cb464a0d5de683172283c` (`721707c`): v1.0 locked prior to IRDS External Validation 1  
 > - `c010045865730b219350b512fa1a6e601e84d663` (`c010045`): v1.1 locked prior to NTU External Validation 2  
-> **v1.4 Update Date**: 2026-11-29 (Updates Section 4.6 to document actual blinded rating by two co-author rehabilitation physicians [C.L., J.C.] with blinding/custody handled exclusively by Y.S.; removes unused pre-rating calibration wording; logs Deviation D8)
+> - **v1.5 Lock Commit (this commit, 2026-11-29)**: Locks **Deviation D9 (Patient-Level Calibration & Dose–Response Protocol)** together with the pre-execution label-only TRSP sequence distribution table prior to writing or running any D9 calibration code.
+> **v1.5 Update Date**: 2026-11-29 (Appends Section 6 locking Deviation D9 — patient-level threshold calibration and calibration-duration dose–response on TRSP — conceived after reviewing primary zero-shot results and locked prior to execution.)
 
 ---
 
@@ -71,7 +72,7 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
 
 ---
 
-## 5. Protocol Deviations Log (D1–D8)
+## 5. Protocol Deviations Log (D1–D9)
 
 | ID | Date | Deviation | Rationale & Handling |
 | :--- | :--- | :--- | :--- |
@@ -83,3 +84,64 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
 | **D6** | 2026-11-28 | Added Holm–Bonferroni multiplicity adjustment (NTU & IRDS), post-hoc tracking-artifact and midline-proxy sensitivity analyses, and post-hoc blinded clinical audit | Added per Round-3 review without altering locked primary endpoints or thresholds. |
 | **D7** | 2026-11-28 | Refined artifact removal to be **indicator-specific** with non-circular `Jump-Only` control; added label-boundary offset & `±0.5 s` tolerance sensitivity and clinical audit artifact stratification | Added per Round-4 review after Fig S1 showed shoulder-only artifacts erroneously removed clean `P08` `LnFwr` events and Fig 2B revealed ~0.3–0.5 s boundary spillover. |
 | **D8** | 2026-11-29 | Documented actual clinical audit raters as two co-author rehabilitation physicians (C.L., 2 yrs; J.C., 3 yrs) rather than external raters, with blinding/key custody handled exclusively by Y.S., and removed unused pre-rating calibration wording | Recorded transparently on 2026-11-29. Both raters completed separate, isolated in-person sessions on the local web app (`scripts/blinded_audit_webapp.py`, which isolates `Rater1_*` and `Rater2_*` views and writes directly to the de-identified file `outputs/clinical_audit/blinded_rating_sheet.csv`, committed in `84bdce8`). |
+| **D9** | 2026-11-29 | Added pre-specified **Patient-Level Calibration & Calibration-Duration Dose–Response** study on TRSP (`P01–P09`) to test whether patient-specific threshold calibration improves detection–alarm trade-offs and how much calibration data is required | Conceived after inspecting primary zero-shot transfer results, and **locked in this v1.5 Git commit prior to writing or executing any calibration code** (only ground-truth label distributions were audited beforehand to verify split feasibility). Complete locked specification in Section 6. |
+
+---
+
+## 6. Locked Patient-Level Calibration Protocol (Deviation D9 — Locked Prior to Execution in v1.5)
+
+### 6.1 Pre-Execution Label-Only TRSP Audit (Zero Detector Outputs Inspected)
+- **Cohort**: All 9 TRSP stroke patients (`P01–P09`, 34 sequences, 20,935 frames).
+- **Deterministic Split Rule**: Sequences within each patient are ordered **deterministically (alphabetical by task condition label; acquisition order is not available in TRSP)**.
+  - **Calibration set (`CAL`)**: `seq[0]` (9 sequences, **4,731 frames** total).
+  - **Evaluation set (`EVAL`)**: `seq[1..end]` (25 sequences, **16,204 frames** total; **491.1 s** NoComp; `4,731 + 16,204 = 20,935`).
+- **Strict Leakage Guard**: `CAL` frames never enter `EVAL`. Every strategy (`C0`, `C1-free`, `C1-floor`, `C1-unlabeled`, `C2`, `C3`) is evaluated strictly on the identical held-out `EVAL` set (`seq[1..end]`).
+
+| Patient | `CAL = seq[0]` (`condition`) | `CAL` Total (f / s) | `CAL` Post-Baseline (`t≥30`) NoComp (f / s) | `CAL` Pos. Events (≥10f) | `EVAL = seq[1..end]` (seqs / f / NoComp s) | `EVAL` Pos. Events (≥10f) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **P01** | `Rch_Sd2Sd_Bck_L_1` | 698 / 23.3 s | 668 / 22.3 s | 0 | 3 / 2,142 / 71.4 s | 0 |
+| **P02** | `Rch_Fwr_Bck_L` | 354 / 11.8 s | 324 / 10.8 s | 0 | 3 / 1,402 / 39.6 s | ShElev 4, TrRot 5 |
+| **P03** | `Rch_Fwr_Bck_L` | 495 / 16.5 s | 401 / 13.4 s | ShElev 5 | 3 / 1,481 / 44.0 s | ShElev 6 |
+| **P04** | `Rch_Fwr_Bck_L` | 403 / 13.4 s | 373 / 12.4 s | 0 | 3 / 2,115 / 59.1 s | TrRot 10 |
+| **P05** | `Rch_Fwr_Bck_L` | 675 / 22.5 s | 471 / 15.7 s | LnFwr 7 | 3 / 1,621 / 40.9 s | TrRot 14 |
+| **P06** | `Rch_Fwr_Bck_L` | 447 / 14.9 s | 417 / 13.9 s | 0 | 4 / 3,528 / 117.6 s | 0 |
+| **P07** | `Rch_Fwr_Bck_L` | 743 / 24.8 s | 713 / 23.8 s | 0 | 2 / 1,518 / 50.6 s | 0 |
+| **P08** | `Rch_Fwr_Bck_L_1` | 676 / 22.5 s | 580 / 19.3 s | ShElev 3 (LnFwr 4f/0ev) | 3 / 2,188 / 62.3 s | ShElev 6, TrRot 5, LnFwr 4 |
+| **P09** | `Rch_Sd2Sd_Bck_L_1` | 240 / 8.0 s | 168 / 5.6 s | TrRot 2 | 1 / 209 / 5.6 s | TrRot 2 |
+| **Total** | **9 sequences** | **4,731 f** | **4,115 f** | ShElev 8, TrRot 2, LnFwr 7 | **25 seqs / 16,204 f / 491.1 s** | **ShElev 16 (3 pts), TrRot 36 (5 pts), LnFwr 4 (1 pt)** |
+
+### 6.2 Scope & Pre-Specified Calibration Strategies
+- **Primary Detectors Calibrated**: Strictly the **3 causal 30-frame baseline-calibrated single biomechanical indicators** (`ShElev`, `TrRot`, `LnFwr`; definitions locked in `721707c`) with identical 5-frame causal debounce. **`AnyComp` is explicitly excluded from D9.**
+- **Pre-Specified Strategies (all evaluated on identical `EVAL`)**:
+  1. **`C0` (Healthy Locked Threshold — Control)**: Locked healthy Youden's $J$ thresholds from `721707c` (`ShElev = 0.038`, `TrRot = 9.22°`, `LnFwr = 9.32°`).
+  2. **`C1-free` (Primary Calibration Strategy — Unfloored Normal-Segment Quantile)**: $\tau_{i,c} = Q_{95}(\text{CAL}_{i,\text{NoComp},t \ge 30})$. Allows patient-specific thresholds to move **either higher or lower** than `C0`. Operational requirement: requires a therapist-confirmed normal-movement segment (operationalized as `NoComp`-labeled frames after the 0–1 s baseline); no compensation-type labels required. Quantile sensitivity: **$Q_{90}$** and **$Q_{99}$**.
+  3. **`C1-floor` (Conservative-Deployment Sensitivity)**: $\tau_{i,c} = \max\bigl(\tau^{\text{healthy}}_c,\; Q_{95}(\text{CAL}_{i,\text{NoComp},t \ge 30})\bigr)$ (sensitivity: $Q_{90}, Q_{99}$). Because $\tau \ge \tau^{\text{healthy}}$, false-alarm burden and event detection are directionally constrained relative to `C0`; therefore designated a sensitivity analysis rather than primary comparison.
+  4. **`C1-unlabeled` (Zero-Label Sensitivity)**: $\tau_{i,c} = Q_{95}(\text{CAL}_{i,\text{all},t \ge 30})$, computed across **all** post-baseline frames of `seq[0]` without using any labels (closest to completely unannotated clinical calibration). Sensitivity: $Q_{90}, Q_{99}$.
+  5. **`C2` (Labeled Patient-Specific Youden's $J$ — Case-Level Descriptive Only)**: Maximize Youden's $J$ across 120 quantile candidates on patient $i$'s `CAL` sequence (`seq[0]`), executable **only** when `CAL` contains ≥1 positive event (≥10f) for that class (`TrRot`: $n=1$ [`P09`]; `ShElev`: $n=2$ [`P03, P08`]; `LnFwr`: $n=0$). Reported strictly as individual case values with **no Bootstrap CIs, no statistical inference, and no inclusion in primary comparative claims**; its low executability is itself reported as a practical deployment finding.
+  6. **`C3` (Cross-Patient LOSO Population Threshold)**: Maximize Youden's $J$ across 120 quantile candidates pooled over the **other 8 patients' complete sequences** (both their `CAL` and `EVAL` sequences, strictly excluding all sequences of target patient $i$), then applied to patient $i$'s `EVAL` set.
+- **Pre-Specified Secondary Analysis (Frozen Deep Model — Descriptive Only)**: Apply identical threshold-only calibration (`C0`, `C1-free(Q95)`, `C1-floor(Q95)`, `C1-unlabeled(Q95)`, `C3`) to the **frozen healthy-trained `ST-GCN Only`** predicted class probabilities (zero weight retraining; `Biomech-STGCN` excluded to control multiplicity; reported descriptively).
+- **Pre-Specified Pre-Calibration Artifact Sensitivity**: Primary D9 does **not** remove tracking artifacts from `CAL` before computing quantiles (reflecting uncurated clinical deployment). A pre-specified sensitivity applies the non-circular indicator-specific `Jump-Only` filter (Section 4.3) to `CAL` frames prior to computing `C1-free(Q95)` and `C1-unlabeled(Q95)`.
+
+### 6.3 Calibration-Duration Dose–Response Protocol
+- Evaluate `C1-free(Q95)` (plus `Q90`, `Q99`, and `C1-unlabeled(Q95)` sensitivity) across five calibration durations within `CAL` (`seq[0]`, strictly after frame 30 baseline): **`3 s (90 f), 5 s (150 f), 10 s (300 f), 15 s (450 f), full CAL (5.6–23.8 s)`**.
+- **Exact leading-frame definition**: "First $T$ seconds of `NoComp` frames" means the first $T \times 30$ `NoComp`-labeled frames in chronological frame order within `seq[0][30:]` (frames are **not** required to be contiguous; right-censored at all available post-baseline `NoComp` frames when a patient has $< T \times 30$ frames).
+- **Full-duration patient counts annotated on every dose point**: `3 s: 9/9`, `5 s: 9/9`, `10 s: 8/9`, `15 s: 4/9` (`P01, P05, P07, P08`), `full CAL: 9/9`.
+- **Pre-Specified Uncensored-Subset Sensitivity**: Re-plot the dose–response curve restricted to the **4 patients who reach ≥15 s** (`P01, P05, P07, P08`; TrRot positive in `EVAL`: `P05, P08`; ShElev positive: `P08`) to verify whether late-curve flattening reflects true saturation versus right-censoring dilution.
+- **Short-Window Quantile Caveat**: At `3 s` (90 frames), $Q_{99}$ is effectively the sample maximum and inherently unstable; noted a priori.
+
+### 6.4 Endpoints, Primary Comparison & Statistical Rules
+- **Metrics (identical to main analysis)**: Event Detection Rate (≥10 frames), NoComp Alarm Time%, FA/min, Frame F1, PreActive%, Post-Onset Latency, and composite **Operating Tradeoff Index** ($\text{Event Detection Rate} - \text{NoComp Alarm Time proportion}$).
+- **Pre-Specified Primary Comparison**: Paired difference **`C1-free(Q95) − C0`** on **`TrRot`** (`n = 5` positive patients / `36` events in `EVAL`; all `9` patients for NoComp alarm time), evaluated jointly on three co-primary paired outcomes:
+  1. `Δ NoComp Alarm Time%`
+  2. `Δ Event Detection Rate (≥10f)`
+  3. **`Δ Frame F1`** (composite balance metric distinguishing true trade-off improvement from sliding along the same operating curve, reported alongside `Δ Operating Tradeoff Index`).
+- `ShElev` (`n = 3` positive patients / `16` events in `EVAL`): exploratory Bootstrap CIs.
+- `LnFwr` (`n = 1` positive patient `P08` / `4` events in `EVAL`): descriptive only, no Bootstrap CIs.
+- **Inference**: Subject-clustered percentile Bootstrap (`B = 1,000`, `seed = 42`, skipping empty-positive resamples via finite-value filtering).
+- **No arbitrary "clinically acceptable zone"** is drawn on any figure.
+
+### 6.5 Pre-Specified Limitations
+1. `CAL` and `EVAL` come from the same recording session; cross-day sensor/posture drift in longitudinal clinical use will likely be larger, so within-session calibration results represent an optimistic upper bound.
+2. Alphabetical ordering by task label does not necessarily match true chronological acquisition order (unavailable in TRSP).
+3. For 7/9 patients `CAL` (`seq[0]`) is forward reaching (`Fwr`) whereas `TrRot` occurs mainly during side-to-side reaching (`Sd2Sd`), making `C1` a cross-task patient calibration test.
+4. Small per-patient event counts in `EVAL` produce wide CIs; all positive, null, or negative calibration outcomes will be reported transparently without post-hoc protocol modification.
