@@ -356,10 +356,18 @@ def _interpolate_strided_probs(
     return out
 
 
+def _parse_ci_bounds(ci_str: str) -> Tuple[float, float]:
+    import re
+    m = re.search(r"\(([-+]?\d*\.?\d+)%?\s+to\s+([-+]?\d*\.?\d+)%?\)", str(ci_str))
+    if not m:
+        return (float("nan"), float("nan"))
+    return float(m.group(1)), float(m.group(2))
+
+
 def plot_d9_operating_space(main_df: pd.DataFrame, paired_df: pd.DataFrame, out_path: Path) -> None:
     """Figure 4: Operating space comparing C0, C1-free (Q90/Q95/Q99), C1-floor(Q95), C1-unlabeled(Q95), and C3."""
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.4), sharey=True)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.3, "axes.spines.top": False, "axes.spines.right": False})
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.3), sharey=True)
 
     strat_styles = [
         ("C0 (Healthy Locked)", "C0: Healthy locked", "#D55E00", "X", 110, 5),
@@ -379,23 +387,39 @@ def plot_d9_operating_space(main_df: pd.DataFrame, paired_df: pd.DataFrame, out_
 
     for ax, (cname, title) in zip(axes, panels):
         sub = main_df[main_df["Class"] == cname].set_index("Strategy")
-        # Connect Q90 -> Q95 -> Q99 of C1-free
-        xs_line = [sub.loc[s, "NoComp_Alarm_Time_pct"] for s in ["C1-free (Q90)", "C1-free (Q95)", "C1-free (Q99)"]]
-        ys_line = [sub.loc[s, "Event_DetRate"] for s in ["C1-free (Q90)", "C1-free (Q95)", "C1-free (Q99)"]]
-        ax.plot(xs_line, ys_line, color="#0072B2", linestyle="--", linewidth=1.2, alpha=0.6, zorder=2)
+        # Connect Q99 -> Q95 -> Q90 of C1-free (quantile sensitivity sweep)
+        xs_line = [sub.loc[s, "NoComp_Alarm_Time_pct"] for s in ["C1-free (Q99)", "C1-free (Q95)", "C1-free (Q90)"]]
+        ys_line = [sub.loc[s, "Event_DetRate"] for s in ["C1-free (Q99)", "C1-free (Q95)", "C1-free (Q90)"]]
+        ax.plot(xs_line, ys_line, color="#0072B2", linestyle="--", linewidth=1.2, alpha=0.65,
+                label="C1-free quantile sweep (Q99→Q95→Q90)" if cname == "TrRot" else None, zorder=2)
+
+        # In Panel A (Primary), draw 95% CI error bars for C0 and C1-free (Q95) so non-difference is visually immediate
+        if cname == "TrRot":
+            for err_key, err_col in [("C0 (Healthy Locked)", "#D55E00"), ("C1-free (Q95)", "#0072B2")]:
+                r = sub.loc[err_key]
+                x, y = float(r["NoComp_Alarm_Time_pct"]), float(r["Event_DetRate"])
+                xlo, xhi = _parse_ci_bounds(r["NoComp_Alarm_Time_95CI"])
+                ylo, yhi = _parse_ci_bounds(r["Event_DetRate_95CI"])
+                if np.isfinite(xlo) and np.isfinite(ylo):
+                    ax.errorbar(
+                        [x], [y],
+                        xerr=[[max(0.0, x - xlo)], [max(0.0, xhi - x)]],
+                        yerr=[[max(0.0, y - ylo)], [max(0.0, yhi - y)]],
+                        fmt="none", ecolor=err_col, elinewidth=1.0, capsize=2.8, alpha=0.55, zorder=2,
+                    )
 
         # Hand-tuned non-overlapping label positions per panel
         label_offsets = {
-            ("TrRot", "C0 (Healthy Locked)"): (-10.5, 0.12),
-            ("TrRot", "C1-free (Q95)"): (5.5, 0.14),
-            ("TrRot", "C1-floor (Q95)"): (-6.5, -0.16),
-            ("TrRot", "C3 (Cross-Patient LOSO)"): (6.5, -0.13),
-            ("ShElev", "C0 (Healthy Locked)"): (4.0, 0.10),
+            ("TrRot", "C0 (Healthy Locked)"): (-12.0, 0.25),
+            ("TrRot", "C1-free (Q95)"): (12.0, 0.24),
+            ("TrRot", "C1-floor (Q95)"): (-7.0, -0.18),
+            ("TrRot", "C3 (Cross-Patient LOSO)"): (9.5, -0.16),
+            ("ShElev", "C0 (Healthy Locked)"): (4.0, 0.12),
             ("ShElev", "C1-free (Q95)"): (4.5, -0.14),
             ("ShElev", "C1-floor (Q95)"): (-7.0, -0.14),
-            ("ShElev", "C3 (Cross-Patient LOSO)"): (-14.5, 0.11),
+            ("ShElev", "C3 (Cross-Patient LOSO)"): (-15.5, 0.12),
             ("LnFwr", "C0 (Healthy Locked)"): (4.5, 0.06),
-            ("LnFwr", "C1-free (Q95)"): (-18.0, -0.12),
+            ("LnFwr", "C1-free (Q95)"): (-18.5, -0.12),
             ("LnFwr", "C3 (Cross-Patient LOSO)"): (-13.0, -0.22),
         }
         for key, label, col, mk, sz, zo in strat_styles:
@@ -415,8 +439,6 @@ def plot_d9_operating_space(main_df: pd.DataFrame, paired_df: pd.DataFrame, out_
                 short = short_map[key]
                 f1v = float(r["Frame_F1"])
                 dx, dy = label_offsets[(cname, key)]
-                tx = np.clip(x + dx, 0.5, ax.get_xlim()[1] - 12 if ax.get_xlim()[1] > 15 else 48)
-                ty = np.clip(y + dy, 0.03, 0.96)
                 ax.annotate(f"{short} (F1={f1v:.2f})", (x, y), xytext=(x + dx, np.clip(y + dy, 0.03, 0.96)),
                             fontsize=7.3, color=col, fontweight="bold" if short == "C1-free" else "normal",
                             arrowprops=dict(arrowstyle="-", color=col, lw=0.65, alpha=0.65))
@@ -435,30 +457,34 @@ def plot_d9_operating_space(main_df: pd.DataFrame, paired_df: pd.DataFrame, out_
                 f"ΔEvent Det: {pr['Delta_Event_DetRate_95CI']}\n"
                 f"ΔFrame F1: {pr['Delta_Frame_F1_95CI']}"
             )
-            ax.text(0.98, 0.03, box_txt, transform=ax.transAxes, fontsize=7.2, ha="right", va="bottom",
+            ax.text(0.98, 0.03, box_txt, transform=ax.transAxes, fontsize=7.1, ha="right", va="bottom",
                     bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7F9FB", edgecolor="#B0BEC5", lw=0.8))
 
     axes[0].set_ylabel("Event Detection Rate (≥10 frames) on Held-Out EVAL", fontsize=9)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=8.3, bbox_to_anchor=(0.5, -0.02))
-    fig.suptitle("Patient-Level Threshold Calibration Operating Space on Held-Out TRSP Evaluation Set (25 Sequences, 9 Patients)",
-                 fontsize=10.5, fontweight="bold", y=0.99)
-    plt.tight_layout(rect=[0, 0.09, 1, 0.94])
+    fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=8.1, bbox_to_anchor=(0.5, -0.02))
+    plt.tight_layout(rect=[0, 0.11, 1, 0.99])
     fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
-def plot_d9_dose_response(dose_all: pd.DataFrame, dose_ge15: pd.DataFrame, main_df: pd.DataFrame, out_path: Path) -> None:
-    """Figure 5: Calibration duration dose-response (3s, 5s, 10s, 15s, full CAL) with n_full/9 and >=15s subset."""
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.2, "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 6.8), sharex=True)
+def plot_d9_dose_response(
+    dose_all: pd.DataFrame,
+    dose_ge15: pd.DataFrame,
+    main_df: pd.DataFrame,
+    out_path: Path,
+    c0_ge15_map: Dict[str, Dict[str, float]] | None = None,
+) -> None:
+    """Figure 5: Calibration duration dose-response (3s, 5s, 10s, 15s, full CAL) with matched >=15s C0 baseline."""
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.1, "axes.spines.top": False, "axes.spines.right": False})
+    fig, axes = plt.subplots(2, 2, figsize=(11.6, 6.6), sharex=True)
 
     dose_order = ["3s", "5s", "10s", "15s", "Full"]
     x_pos = np.arange(len(dose_order))
 
-    for col_i, (cname, ctitle) in enumerate([
-        ("TrRot", "Axial Trunk Rotation (Primary; n = 5 pos. / 36 ev)"),
-        ("ShElev", "Shoulder Elevation (Exploratory; n = 3 pos. / 16 ev)"),
+    for col_i, (cname, ctitle, sub_note) in enumerate([
+        ("TrRot", "A. Axial Trunk Rotation (Primary; all 9 pts: 5 pos. / 36 ev)", "≥15s subset (n=4: P05, P08 pos. / 19 ev)"),
+        ("ShElev", "B. Shoulder Elevation (Exploratory; all 9 pts: 3 pos. / 16 ev)", "≥15s subset (n=4: P08 only / 6 ev)"),
     ]):
         sub_free = dose_all[(dose_all["Class"] == cname) & (dose_all["Strategy"] == "C1-free (Q95)")].set_index("Dose")
         sub_unlab = dose_all[(dose_all["Class"] == cname) & (dose_all["Strategy"] == "C1-unlabeled (Q95)")].set_index("Dose")
@@ -474,14 +500,22 @@ def plot_d9_dose_response(dose_all: pd.DataFrame, dose_ge15: pd.DataFrame, main_
         y_15 = [sub_15.loc[d, "NoComp_Alarm_Time_pct"] for d in dose_order]
 
         ax0.fill_between(x_pos, lo_f, hi_f, color="#0072B2", alpha=0.16)
-        ax0.plot(x_pos, y_f, "-o", color="#0072B2", lw=2.0, ms=6, label="C1-free Q95 (all 9 pts, 95% CI)")
+        ax0.plot(x_pos, y_f, "-o", color="#0072B2", lw=2.0, ms=6, label="C1-free Q95 (all 9 pts; shaded 95% CI)")
         ax0.plot(x_pos, y_u, "--D", color="#CC79A7", lw=1.5, ms=5, label="C1-unlabeled Q95 (all 9 pts)")
-        ax0.plot(x_pos, y_15, ":s", color="#009E73", lw=1.6, ms=5, label="C1-free Q95 (uncensored ≥15s subset, n=4)")
-        ax0.axhline(float(c0_row["NoComp_Alarm_Time_pct"]), color="#D55E00", ls="-.", lw=1.4, label="C0: Healthy locked threshold")
-        ax0.set_title(ctitle, fontsize=9.8, fontweight="bold", pad=6)
+        ax0.axhline(float(c0_row["NoComp_Alarm_Time_pct"]), color="#D55E00", ls="-.", lw=1.4, label="C0 healthy locked (all 9 pts)")
+        ax0.plot(x_pos, y_15, ":s", color="#009E73", lw=1.7, ms=5, label="C1-free Q95 (uncensored ≥15s subset, n=4)")
+        if c0_ge15_map and cname in c0_ge15_map:
+            ax0.axhline(float(c0_ge15_map[cname]["NoComp_Alarm_Time_pct"]), color="#009E73", ls="-.", lw=1.3, alpha=0.85,
+                        label="C0 healthy locked (matched ≥15s subset, n=4)")
+        ax0.set_title(ctitle, fontsize=9.4, fontweight="bold", pad=6)
+        ax0.text(0.98, 0.96, sub_note, transform=ax0.transAxes, fontsize=7.4, ha="right", va="top", color="#00695C",
+                 bbox=dict(boxstyle="round,pad=0.25", facecolor="#F1F8F6", edgecolor="#A5D6A7", lw=0.7))
         if col_i == 0:
-            ax0.set_ylabel("NoComp False-Alarm Time (%)", fontsize=9.2)
-        ax0.set_ylim(0, max(35, max(hi_f + y_u + y_15 + [float(c0_row["NoComp_Alarm_Time_pct"])]) + 6))
+            ax0.set_ylabel("NoComp False-Alarm Time (%)", fontsize=9.1)
+        ymax0 = max(hi_f + y_u + y_15 + [float(c0_row["NoComp_Alarm_Time_pct"])])
+        if c0_ge15_map and cname in c0_ge15_map:
+            ymax0 = max(ymax0, float(c0_ge15_map[cname]["NoComp_Alarm_Time_pct"]))
+        ax0.set_ylim(0, max(35, ymax0 + 8))
         ax0.grid(True, ls=":", alpha=0.4)
 
         # Row 1: Event Detection Rate (>=10f)
@@ -495,24 +529,27 @@ def plot_d9_dose_response(dose_all: pd.DataFrame, dose_ge15: pd.DataFrame, main_
         ax1.fill_between(x_pos, elo_f, ehi_f, color="#0072B2", alpha=0.16)
         ax1.plot(x_pos, e_f, "-o", color="#0072B2", lw=2.0, ms=6)
         ax1.plot(x_pos, e_u, "--D", color="#CC79A7", lw=1.5, ms=5)
-        ax1.plot(x_pos, e_15, ":s", color="#009E73", lw=1.6, ms=5)
         ax1.axhline(float(c0_row["Event_DetRate"]), color="#D55E00", ls="-.", lw=1.4)
+        ax1.plot(x_pos, e_15, ":s", color="#009E73", lw=1.7, ms=5)
+        if c0_ge15_map and cname in c0_ge15_map:
+            ax1.axhline(float(c0_ge15_map[cname]["Event_DetRate"]), color="#009E73", ls="-.", lw=1.3, alpha=0.85)
         if col_i == 0:
-            ax1.set_ylabel("Event Detection Rate (≥10 frames)", fontsize=9.2)
-        ax1.set_ylim(-0.04, 1.05)
+            ax1.set_ylabel("Event Detection Rate (≥10 frames)", fontsize=9.1)
+        ax1.set_ylim(-0.04, 1.06)
         ax1.grid(True, ls=":", alpha=0.4)
 
         n_fulls = [int(sub_free.loc[d, "N_Full_Duration"]) for d in dose_order]
-        xlabels = [f"{d}\n({nf}/9 full)" for d, nf in zip(dose_order, n_fulls)]
+        xlabels = [
+            f"{d}\n({nf}/9 full)" if d != "Full" else "Full\n(5.6–23.8 s)"
+            for d, nf in zip(dose_order, n_fulls)
+        ]
         ax1.set_xticks(x_pos)
-        ax1.set_xticklabels(xlabels, fontsize=8.3)
-        ax1.set_xlabel("Post-Baseline Calibration Duration in seq[0] (Right-Censored if Shorter)", fontsize=8.8)
+        ax1.set_xticklabels(xlabels, fontsize=8.2)
+        ax1.set_xlabel("Post-Baseline Calibration Duration in seq[0] (Right-Censored if Shorter)", fontsize=8.7)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False, fontsize=8.6, bbox_to_anchor=(0.5, -0.01))
-    fig.suptitle("Calibration-Duration Dose–Response on Held-Out TRSP Evaluation Set (25 Sequences)",
-                 fontsize=10.8, fontweight="bold", y=0.99)
-    plt.tight_layout(rect=[0, 0.07, 1, 0.95])
+    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=8.2, bbox_to_anchor=(0.5, -0.02))
+    plt.tight_layout(rect=[0, 0.09, 1, 0.99])
     fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
