@@ -90,3 +90,9 @@ All chronological lock commits are preserved in Git history (and archived via Gi
 - **`c010045`**: Locked v1.1 `ANALYSIS_PLAN.md` (Deviations D1–D5 and NTU `02Kinect+IMU` threshold-free known-groups protocol) prior to running External Validation 2 (NTU).
 
 **Git History Transparency Note**: Zero third-party raw dataset files (`data/raw/`) or private credentials have ever been committed to Git history. Early scaffolding commits prior to the study lock (`721707c`) contained temporary unit-testing synthetic-data helper functions (`generate_synthetic_rehab_dataset`) and exploratory scripts; all synthetic utilities were subsequently deleted, and zero synthetic data were ever used in any reported table, figure, or manuscript result.
+
+---
+
+## 5. Funding
+
+This work was supported by the Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission [grant number 2024QNXM048] (重庆市科卫联合医学科研项目，项目编号：2024QNXM048).
