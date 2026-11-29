@@ -26,9 +26,8 @@ Place the extracted public datasets under `data/raw/` (raw data are not redistri
 
 ```text
 rehab_assessment/
-├── ANALYSIS_PLAN.md                         # Version-controlled analysis plan (v1.5; lock commits 721707c, c010045, 8e330cd)
+├── ANALYSIS_PLAN.md                         # Version-controlled analysis plan (v1.6; lock commits 721707c, c010045, 8e330cd, 43b883b)
 ├── D9_DAY5_REVIEW_SUMMARY.md                # Verified Deviation D9 calibration & dose-response summary
-├── CURRENT_RESULTS_SUMMARY.md               # Synchronized primary & multi-cohort numerical summary
 ├── configs/
 │   └── skeleton_schema.py                   # Kinect v2 21/25-joint schema & anatomical graph edges
 ├── src/
@@ -39,6 +38,7 @@ rehab_assessment/
 ├── scripts/
 │   ├── run_trsp_locked_study.py             # Primary TRSP zero-shot, 9-fold LOSO, leakage audit & locked_trsp_params.json
 │   ├── run_d9_patient_calibration.py        # Locked Deviation D9: patient-level calibration (C0–C3), dose-response & Figs 4–5
+│   ├── run_d10_same_task_calibration.py     # Locked Deviation D10: same-task single-clip calibration sensitivity
 │   ├── run_ntu_external_validation.py       # Corroborating Cohort 1: NTU 02Kinect+IMU known-groups comparison
 │   ├── run_irds_external_validation.py      # Corroborating Cohort 2: IRDS 15 mixed patients + Supplementary internal audit
 │   ├── run_round4_analyses_and_figures.py   # Indicator-specific artifact & ±0.5 s boundary sensitivity, JSON export & Figs 2–3/S1–S4
@@ -47,7 +47,7 @@ rehab_assessment/
 │   ├── blinded_audit_webapp.py              # Zero-dependency local blinded rating web app (isolated Rater 1 / Rater 2)
 │   └── score_clinical_audit.py              # Unblinds completed ratings, computes Cohen's kappa & artifact stratification
 └── outputs/
-    ├── tables/                              # All locked CSV tables (incl. d9_*.csv) + manuscript_verified_numbers.json
+    ├── tables/                              # All locked CSV tables (incl. d9_*.csv, d10_*.csv) + manuscript_verified_numbers.json
     ├── figures/                             # High-resolution publication figures (Figures 1–5 & S1–S4)
     └── clinical_audit/                      # 24 blinded GIFs, CLINICAL_RATER_MANUAL.md, rating sheet & answer key
 ```
@@ -66,19 +66,22 @@ python3 scripts/run_trsp_locked_study.py
 #    calibration-duration dose-response (3–15 s & full clip), frozen ST-GCN Only & Figures 4–5
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 scripts/run_d9_patient_calibration.py
 
-# 3. Corroborating Cohort 1: NTU (02Kinect+IMU, 14 stroke vs. 12 healthy pureNormal)
+# 3. Locked Deviation D10: same-task single-clip calibration sensitivity (D10-Sd2Sd & D10-Fwr)
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 scripts/run_d10_same_task_calibration.py
+
+# 4. Corroborating Cohort 1: NTU (02Kinect+IMU, 14 stroke vs. 12 healthy pureNormal)
 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python python3 scripts/run_ntu_external_validation.py
 
-# 4. Corroborating Cohort 2: IRDS (15 real patients, locked zero-shot + Supplementary internal CV)
+# 5. Corroborating Cohort 2: IRDS (15 real patients, locked zero-shot + Supplementary internal CV)
 python3 scripts/run_irds_external_validation.py
 
-# 5. Post-hoc sensitivity analyses, Holm corrections, manuscript_verified_numbers.json & Figures 2–3 / S1–S4
+# 6. Post-hoc sensitivity analyses, Holm corrections, manuscript_verified_numbers.json & Figures 2–3 / S1–S4
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 scripts/run_round4_analyses_and_figures.py
 
-# 6. Figure 1: STARD 2015 three-cohort & D9 calibration split flow diagram
+# 7. Figure 1: STARD 2015 three-cohort & D9 calibration split flow diagram
 python3 scripts/generate_stard_flowchart.py
 
-# 7. Blinded clinical audit (render 24 clips -> launch isolated local web UI -> score)
+# 8. Blinded clinical audit (render 24 clips -> launch isolated local web UI -> score)
 python3 scripts/generate_clinical_audit_clips.py
 python3 scripts/blinded_audit_webapp.py
 python3 scripts/score_clinical_audit.py
@@ -88,11 +91,12 @@ python3 scripts/score_clinical_audit.py
 
 ## 4. Version-Controlled Locking History & Git Audit Note
 
-All chronological lock commits are preserved in Git history (archived on GitHub and Zenodo DOI `https://doi.org/10.5281/zenodo.24644341`; note that these are timestamped local Git lock commits rather than a formal third-party pre-registration):
+All chronological lock commits are preserved in Git history (archived on GitHub and Zenodo; all-versions concept DOI `https://doi.org/10.5281/zenodo.24644340`; note that these are timestamped local Git lock commits and the plan was not registered with a third-party registry):
 
-- **`721707c`** (`2026-11-28 22:00:10 +0800`): Locked v1.0 `ANALYSIS_PLAN.md`, causal biomechanical indicators, and healthy-tuned TRSP thresholds (Youden's *J*) prior to running IRDS evaluation.
-- **`c010045`** (`2026-11-28 22:07:22 +0800`): Locked v1.1 `ANALYSIS_PLAN.md` (Deviations D1–D5 and NTU `02Kinect+IMU` threshold-free known-groups protocol) prior to running NTU evaluation.
-- **`8e330cd`** (`2026-11-29 19:57:30 +0800`): Locked v1.5 `ANALYSIS_PLAN.md` (**Deviation D9: within-session patient-level calibration & calibration-duration dose–response**, conceived after inspecting primary zero-shot results) strictly prior to writing or executing `scripts/run_d9_patient_calibration.py` (`77abcf1`, `2026-11-29 20:08:14 +0800`). Verify zero post-lock edits via `git diff 8e330cd HEAD -- ANALYSIS_PLAN.md` (empty output).
+- **`721707c`** (`2026-11-28 22:00:10 +0800`): Locked v1.0 `ANALYSIS_PLAN.md`, causal biomechanical indicators, and healthy-tuned TRSP thresholds (Youden's *J*) before IRDS evaluation results were committed.
+- **`c010045`** (`2026-11-28 22:07:22 +0800`): Locked v1.1 `ANALYSIS_PLAN.md` (Deviations D1–D5 and NTU `02Kinect+IMU` threshold-free known-groups protocol) before NTU evaluation results were committed.
+- **`8e330cd`** (`2026-11-29 19:57:30 +0800`): Locked v1.5 `ANALYSIS_PLAN.md` (**Deviation D9: within-session patient-level calibration & calibration-duration dose–response**, conceived after inspecting primary zero-shot results) before the D9 calibration code and outputs were first committed (`77abcf1`, `2026-11-29 20:08:14 +0800`).
+- **`43b883b`** (`2026-11-29 21:25:55 +0800`): Locked v1.6 `ANALYSIS_PLAN.md` (**Deviation D10: same-task single-clip calibration sensitivity**, append-only addition leaving D9 unchanged) before the D10 code and outputs were first committed (`90c7d5c`, `2026-11-29 21:28:31 +0800`). Verify zero post-lock edits via `git diff 43b883b HEAD -- ANALYSIS_PLAN.md` (empty output).
 
 **Git History Transparency Note**: Zero third-party raw dataset files (`data/raw/`) or private credentials have ever been committed to Git history. Early scaffolding commits prior to the study lock (`721707c`) contained temporary unit-testing synthetic-data helper functions (`generate_synthetic_rehab_dataset`) and exploratory scripts; all synthetic utilities were subsequently deleted, and zero synthetic data were ever used in any reported table, figure, or manuscript result.
 

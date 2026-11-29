@@ -145,3 +145,44 @@ All clinical metrics are computed **strictly on patient data** (TRSP `P01–P09`
 2. Alphabetical ordering by task label does not necessarily match true chronological acquisition order (unavailable in TRSP).
 3. For 7/9 patients `CAL` (`seq[0]`) is forward reaching (`Fwr`) whereas `TrRot` occurs mainly during side-to-side reaching (`Sd2Sd`), making `C1` a cross-task patient calibration test.
 4. Small per-patient event counts in `EVAL` produce wide CIs; all positive, null, or negative calibration outcomes will be reported transparently without post-hoc protocol modification.
+
+
+---
+
+## 7. Deviation D10 — Same-Task Single-Clip Calibration Sensitivity (ANALYSIS_PLAN.md v1.6, Locked Pre-Execution)
+
+**Status**: LOCKED prior to writing or executing any D10 calibration code (recorded in Additional file 1, Supplementary Note S1).
+
+### 7.1 Rationale
+In D9, the calibration clip (`CAL`, alphabetical `seq[0]`) was forward reaching (*Rch_Fwr_Bck*) for 7/9 patients, while `TrRot` events occur mainly during side-to-side reaching (*Rch_Sd2Sd_Bck*). The null D9 result could therefore reflect task mismatch between `CAL` and `EVAL` rather than a limit of single-clip calibration itself. The D9 evidence against this explanation rests on two patients (`P01`, `P09`). D10 tests task-matched calibration directly. D10 was conceived after the D9 results were known and is a descriptive sensitivity analysis. It does not replace or modify the D9 primary comparison.
+
+### 7.2 Data and Eligibility
+- **Cohort**: TRSP stroke patients `P01–P09`, all frames, same preprocessing as D9 (no changes to indicators, causal 30-frame baseline, event definition ≥10 frames, debounce ≥5 frames).
+- **Task families**: `Sd2Sd` = sequences whose task label begins `Rch_Sd2Sd_Bck`; `Fwr` = sequences whose task label begins `Rch_Fwr_Bck`.
+- **`D10-Sd2Sd` (primary D10 analysis; indicator `TrRot`)**: patients with ≥2 `Sd2Sd` sequences.
+- **`D10-Fwr` (secondary; indicators `ShElev` and `LnFwr`)**: patients with ≥2 `Fwr` sequences.
+- Before running any calibration, the script writes the eligibility table (patient, task family, sequence list, `CAL` sequence, `EVAL` sequences, post-baseline `NoComp` seconds in `CAL`, positive events in `EVAL` per indicator) to `outputs/tables/d10_eligibility.csv`. This table is reported in full regardless of results.
+
+### 7.3 Split Rule
+Within each eligible patient and task family, order that family's sequences alphabetically by task condition label (same rule as D9). `CAL` = the first sequence; `EVAL` = all remaining sequences of the same family. Sequences from the other task family are not used. `CAL` and `EVAL` never share a sequence.
+
+### 7.4 Strategies
+Same definitions as D9, restricted to same-task `CAL`:
+- **`C0`**: locked healthy thresholds (`ShElev` 0.038, `TrRot` 9.22°, `LnFwr` 9.32°), evaluated on the D10 `EVAL` set.
+- **`C1-free Q95`**: Q95 of `CAL` post-baseline ($t \ge 30$) `NoComp` frames.
+- **`C1-floor Q95`**: $\max(\text{C0}, \text{C1-free Q95})$.
+No `C2` or `C3`. No quantile, duration, or Jump-Only sensitivities.
+
+### 7.5 Outcomes and Reporting
+- **Per patient**: threshold, `EVAL` NoComp alarm %, FA/min, event detection (≥10 f), Frame F1 for `C0`, `C1-free`, and `C1-floor`.
+- **Pooled across eligible patients**: the same metrics, with paired deltas `C1-free − C0` and `C1-floor − C0`.
+- **Inference**: subject-clustered percentile bootstrap (`B = 1,000`, `seed = 42`) only if the indicator has ≥5 eligible patients with ≥1 `EVAL` event. Otherwise descriptive only, without CIs.
+- All eligible patients are reported, including those with zero `EVAL` events (alarm-time metrics only).
+
+### 7.6 Interpretation Rule (Fixed Before Running)
+- If `C1-free Q95` reduces `EVAL` NoComp alarm time without reducing event detection in a majority of eligible positive patients for `TrRot`, the manuscript will state that task-matched calibration is a candidate remedy that warrants prospective testing, and the D9 conclusion will be narrowed to cross-task or task-unspecified single-clip calibration.
+- Otherwise, the manuscript will state that the D9 null result also held under task-matched calibration in the eligible patients.
+- Either way, results go in Results (D9 section, one paragraph), Additional file 1 (new Supplementary Table S5), and one sentence each in the Discussion and Limitations (4).
+
+### 7.7 Outputs
+`outputs/tables/d10_eligibility.csv`, `outputs/tables/d10_same_task_per_patient.csv`, `outputs/tables/d10_same_task_pooled.csv`, plus the D10 entries added to `outputs/tables/manuscript_verified_numbers.json`.

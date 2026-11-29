@@ -1,0 +1,20 @@
+Analysis,Indicator,Patient,CAL_Seq,CAL_NoComp_Sec,EVAL_Seqs,EVAL_Events,C0_Th,C1free_Th,C1floor_Th,C0_NoComp_pct,C1free_NoComp_pct,C1floor_NoComp_pct,C0_FA_min,C1free_FA_min,C1floor_FA_min,C0_Det,C1free_Det,C1floor_Det,C0_F1,C1free_F1,C1floor_F1,Delta_C1free_NoComp_pct,Delta_C1free_Det,Delta_C1free_F1,C1free_Reduces_NoComp_Without_Loss_Det
+D10-Sd2Sd,TrRot,P01,Rch_Sd2Sd_Bck_L_1,22.27,Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_1; Rch_Sd2Sd_Bck_R_2,0,9.222,2.1481,9.222,11.48,40.38,11.48,4.2,4.2,4.2,,,,,,,28.9,,,
+D10-Sd2Sd,TrRot,P02,Rch_Sd2Sd_Bck_L,15.73,Rch_Sd2Sd_Bck_R,5,9.222,5.6757,9.222,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0159,0.0,0.0,0.0,0.0159,False
+D10-Sd2Sd,TrRot,P03,Rch_Sd2Sd_Bck_L,16.2,Rch_Sd2Sd_Bck_R,0,9.222,10.9876,10.9876,2.84,2.84,2.84,3.94,3.94,3.94,,,,,,,0.0,,,
+D10-Sd2Sd,TrRot,P04,Rch_Sd2Sd_Bck_L,19.5,Rch_Sd2Sd_Bck_R,5,9.222,17.0146,17.0146,0.68,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.4691,0.0,0.0,-0.68,-0.4,-0.4691,False
+D10-Sd2Sd,TrRot,P05,Rch_Sd2Sd_Bck_L_1,12.5,Rch_Sd2Sd_Bck_L_2; Rch_Sd2Sd_Bck_R_2,9,9.222,23.2534,23.2534,52.62,13.76,13.76,17.54,6.58,6.58,0.5556,0.4444,0.4444,0.2337,0.3151,0.3151,-38.86,-0.1111,0.0814,False
+D10-Sd2Sd,TrRot,P06,Rch_Sd2Sd_Bck_L,18.93,Rch_Sd2Sd_Bck_R,0,9.222,4.7634,9.222,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,,0.0,,,
+D10-Sd2Sd,TrRot,P09,Rch_Sd2Sd_Bck_L_1,5.6,Rch_Sd2Sd_Bck_L_2,2,9.222,4.6547,9.222,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False
+D10-Fwr,ShElev,P02,Rch_Fwr_Bck_L,10.8,Rch_Fwr_Bck_R,4,0.0376,0.042,0.042,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False
+D10-Fwr,ShElev,P03,Rch_Fwr_Bck_L,13.37,Rch_Fwr_Bck_R,6,0.0376,0.0312,0.0376,8.67,10.4,8.67,5.2,5.2,5.2,0.0,0.1667,0.0,0.0,0.185,0.0,1.73,0.1667,0.185,False
+D10-Fwr,ShElev,P04,Rch_Fwr_Bck_L,12.43,Rch_Fwr_Bck_R,0,0.0376,0.0013,0.0376,0.0,83.19,0.0,0.0,22.5,0.0,,,,,,,83.19,,,
+D10-Fwr,ShElev,P06,Rch_Fwr_Bck_L,13.9,Rch_Fwr_Bck_R; Rch_Fwr_Bck_R_2,0,0.0376,0.0099,0.0376,5.64,23.09,5.64,4.36,18.55,4.36,,,,,,,17.45,,,
+D10-Fwr,ShElev,P07,Rch_Fwr_Bck_L,23.77,Rch_Fwr_Bck_R_1,0,0.0376,0.282,0.282,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,,0.0,,,
+D10-Fwr,ShElev,P08,Rch_Fwr_Bck_L_1,19.33,Rch_Fwr_Bck_L_2; Rch_Fwr_Bck_R,6,0.0376,0.2141,0.2141,48.42,26.1,26.1,9.49,1.58,1.58,0.8333,0.5,0.5,0.2584,0.2175,0.2175,-22.32,-0.3333,-0.0409,False
+D10-Fwr,LnFwr,P02,Rch_Fwr_Bck_L,10.8,Rch_Fwr_Bck_R,0,9.3193,0.3948,9.3193,0.0,2.52,0.0,0.0,5.04,0.0,,,,,,,2.52,,,
+D10-Fwr,LnFwr,P03,Rch_Fwr_Bck_L,13.37,Rch_Fwr_Bck_R,0,9.3193,4.7055,9.3193,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,,0.0,,,
+D10-Fwr,LnFwr,P04,Rch_Fwr_Bck_L,12.43,Rch_Fwr_Bck_R,0,9.3193,0.1184,9.3193,2.64,21.39,2.64,5.0,17.5,5.0,,,,,,,18.75,,,
+D10-Fwr,LnFwr,P06,Rch_Fwr_Bck_L,13.9,Rch_Fwr_Bck_R; Rch_Fwr_Bck_R_2,0,9.3193,0.2933,9.3193,26.3,45.45,26.3,9.82,22.91,9.82,,,,,,,19.15,,,
+D10-Fwr,LnFwr,P07,Rch_Fwr_Bck_L,23.77,Rch_Fwr_Bck_R_1,0,9.3193,0.876,9.3193,14.17,50.3,14.17,10.78,17.96,10.78,,,,,,,36.13,,,
+D10-Fwr,LnFwr,P08,Rch_Fwr_Bck_L_1,19.33,Rch_Fwr_Bck_L_2; Rch_Fwr_Bck_R,4,9.3193,0.0462,9.3193,0.0,18.37,0.0,0.0,7.91,0.0,0.0,1.0,0.0,0.0,0.4211,0.0,18.37,1.0,0.4211,False
