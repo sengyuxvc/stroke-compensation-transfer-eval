@@ -12,7 +12,7 @@
 | 投稿系统栏位（File Type） | 本地文件 | 说明 |
 | :--- | :--- | :--- |
 | **Cover Letter** | `00_Cover_Letter_JNER.docx` | 致主编投稿信（更新至新标题，重点呈现 D9 患者个体化校准与跨患者阈值评估结论、IRDS 混合人群说明、未一稿多投、全员同意、利益冲突与通讯作者信息） |
-| **Manuscript（Main Text）** | `01_Main_Manuscript_JNER.docx` | **主稿（已开启连续行号、不含内嵌图）**：标题页（含三位作者邮箱及 ORCID）+ 342词结构化摘要 + 8关键词 + 无编号标准章节（Background / Methods / Results / Discussion / Conclusions / Abbreviations / Declarations / Additional files / Figure legends / References）+ 5张可编辑三线表（Table 1, 2, 3A, 3B, 4）+ 6个原生 OMML 公式 + 34篇官方 `biomed-central.csl` 方括号参考文献（`[1]`, `[2,3]`） |
+| **Manuscript（Main Text）** | `01_Main_Manuscript_JNER.docx` | **主稿（已开启连续行号、不含内嵌图）**：标题页（含三位作者邮箱及 ORCID）+ 349词结构化摘要 + 8关键词 + 无编号标准章节（Background / Methods / Results / Discussion / Conclusions / Abbreviations / Declarations / Additional files / Figure legends / References）+ 5张可编辑三线表（Table 1, 2, 3A, 3B, 4）+ 6个原生 OMML 公式 + 34篇官方 `biomed-central.csl` 方括号参考文献（`[1]`, `[2,3]`） |
 | **Figure 1** | `figures/Figure1.png` | 独立高分辨主图（4500×2580 px，RGB，300 dpi，775 KB）— STARD 2015 三队列数据筛选与患者校准分流流程图 |
 | **Figure 2** | `figures/Figure2.png` | 独立高分辨主图（4500×1740 px，RGB，300 dpi，372 KB）— TRSP 健康模拟零样本迁移 ROC-AUC 与临床误报工作空间 |
 | **Figure 3** | `figures/Figure3.png` | 独立高分辨主图（4350×1590 px，RGB，300 dpi，292 KB）— 健康模拟 vs 卒中自发代偿幅值分布与基线重叠（含 P08 伪影标注） |

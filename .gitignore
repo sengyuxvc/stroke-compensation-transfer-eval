@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 outputs/checkpoints/
+
+# Local prose-edit backup
+_backup_before_prose_edit/

@@ -9,7 +9,7 @@
 | Section & Topic | No. | STARD 2015 Item | Reported in Section / Location |
 | :--- | :---: | :--- | :--- |
 | Title or abstract | 1 | Identification as a study of diagnostic accuracy using at least one measure of accuracy (such as sensitivity, specificity, predictive values, or AUC) | Title; Abstract (Methods & Results: F1, ROC-AUC, event detection, NoComp false-alarm time) |
-| Abstract | 2 | Structured summary of study design, methods, results, and conclusions | Abstract (Background, Methods, Results, Conclusions; 342 words) |
+| Abstract | 2 | Structured summary of study design, methods, results, and conclusions | Abstract (Background, Methods, Results, Conclusions; 349 words) |
 | Introduction | 3 | Scientific and clinical background, including the intended use and clinical role of the index test | Background, paragraphs 1–3 |
 | Introduction | 4 | Study objectives and hypotheses | Background, paragraph 4 (objectives 1–4) |
 | Study design | 5 | Whether data collection was planned before the index test and reference standard were performed (prospective study) or after (retrospective study) | Methods: Study design and version-controlled analysis plan (retrospective secondary multi-cohort evaluation with pre-execution Git-locked plans) |
