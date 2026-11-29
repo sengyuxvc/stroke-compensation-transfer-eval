@@ -1,0 +1,5 @@
+Class,Patient,CAL_Seq,CAL_Pos_Events_10f,EVAL_Pos_Events_10f,C0_Threshold,C1free_Q95_Threshold,C2_Threshold,C0_Event_Det,C1free_Event_Det,C2_Event_Det,C0_NoComp_pct,C1free_NoComp_pct,C2_NoComp_pct,C0_F1,C1free_F1,C2_F1
+ShElev,P03,Rch_Fwr_Bck_L,5,6,0.0376,0.0312,0.0159,0.0,0.167,0.333,3.6,5.1,30.0,0.0,0.143,0.1
+ShElev,P08,Rch_Fwr_Bck_L_1,3,6,0.0376,0.2141,0.0606,0.833,0.5,0.667,39.8,15.9,34.1,0.2,0.218,0.179
+TrRot,P09,Rch_Sd2Sd_Bck_L_1,2,2,9.222,4.6547,4.8737,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+LnFwr,P05,Rch_Fwr_Bck_L,7,0,9.3193,-0.0226,-1.5544,,,,20.1,73.6,81.6,,,
