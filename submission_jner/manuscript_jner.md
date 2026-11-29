@@ -280,6 +280,10 @@ Not applicable. This study performed secondary analysis exclusively on three pub
 
 All datasets are publicly accessible from their original providers: TRSP via GitHub (https://github.com/zhiderek/TRSPD) and Kaggle (https://www.kaggle.com/datasets/derekdb/toronto-robot-stroke-posture-dataset; license not specified in the GitHub repository; primary papers [@dolatabadi2017; @zhi2018]); IntelliRehabDS (IRDS) via Zenodo (https://doi.org/10.5281/zenodo.4610859; CC BY 4.0 license [@miron2021]); and NTU Repetitive Motion Capture via Zenodo (https://doi.org/10.5281/zenodo.6075092 [@jatesiktat2022]). All analysis code, verified metrics (*manuscript_verified_numbers.json*), blinded audit tools, de-identified rating records, and the version-controlled analysis plan (*ANALYSIS_PLAN.md*, commits 721707c and c010045) are hosted on GitHub (https://github.com/sengyuxvc/stroke-compensation-transfer-eval) and archived on Zenodo with reserved persistent DOI https://doi.org/10.5281/zenodo.24644341.
 
+## Funding
+
+This work was supported by the Chongqing Joint Medical Research Project of the Science and Technology Bureau and Health Commission [grant number 2024QNXM048].
+
 ## Author Contributions
 
 Can Liu (C.L.): Conceptualization; clinical definition of proximal compensation indicators; blinded clinical rating (Rater 1); clinical interpretation; Writing – review & editing. Jinkui Cao (J.C.): Blinded clinical rating (Rater 2); verification of clinical rating criteria; Writing – review & editing. Yu Sheng (Y.S.): Methodology; Software; Formal analysis; Data curation; Visualization; preparation and blinding of audit clips; Supervision; Writing – original draft. All authors read and approved the final manuscript.

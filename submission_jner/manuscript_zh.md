@@ -280,6 +280,10 @@ TRSP 次要分析评估了仅基于患者的 9 折 LOSO 交叉验证（同时报
 
 所有数据集均可从原始发布方公开获取：TRSP 见 GitHub（https://github.com/zhiderek/TRSPD）与 Kaggle（https://www.kaggle.com/datasets/derekdb/toronto-robot-stroke-posture-dataset；GitHub 仓库未注明许可证；原文献 [@dolatabadi2017; @zhi2018]）；IntelliRehabDS（IRDS）见 Zenodo（https://doi.org/10.5281/zenodo.4610859；CC BY 4.0 许可 [@miron2021]）；NTU 重复动作捕捉数据集见 Zenodo（https://doi.org/10.5281/zenodo.6075092 [@jatesiktat2022]）。本研究全部分析代码、经核验的数值指标（*manuscript_verified_numbers.json*）、盲法审查工具、去标识化原始评分记录及版本控制分析计划（*ANALYSIS_PLAN.md*，提交记录 721707c 与 c010045）均托管于 GitHub（https://github.com/sengyuxvc/stroke-compensation-transfer-eval），并归档于 Zenodo（预留持久 DOI：https://doi.org/10.5281/zenodo.24644341）。
 
+## 基金资助
+
+本研究获重庆市科卫联合医学科研项目（2024QNXM048）资助。
+
 ## 作者贡献
 
 刘灿（C.L.）：概念构思；近端代偿指标的临床定义；盲法临床评分（评分员 1）；临床解读；文稿审阅与修改。曹金奎（J.C.）：盲法临床评分（评分员 2）；临床评定标准核验；文稿审阅与修改。盛瑜（Y.S.）：方法学设计；软件开发；形式分析；数据整理；可视化；盲法审查片段制备与设盲；研究指导；初稿撰写。全体作者均已审阅并批准最终稿件。
