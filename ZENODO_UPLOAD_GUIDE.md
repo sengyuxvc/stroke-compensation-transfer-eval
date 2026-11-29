@@ -17,10 +17,22 @@
 1. **Upload type（上传类型）**：`Software`（如同时附带结果表/方案，也可先用 GitHub Release 自动同步到 Zenodo，更方便保留完整 Git 提交时间戳 `721707c` / `c010045`！）
 2. **Title（标题）**：
    > Code, Locked Analysis Plan, and Evaluation Artifacts for: Detectors tuned on simulated compensation transfer poorly to spontaneous compensation after stroke: a leakage-controlled, multi-cohort evaluation
-3. **Version（版本号）**：`v1.0.0`
-4. **Publication date**：`2026-11-29`
-5. **Resource type**：`Software`
-6. **License（协议）**：`MIT License`
+3. **Creators（作者列表，按顺序逐条添加）**：
+   - **Creator 1**：
+     - Family name: `Liu` | Given name: `Can`
+     - ORCID: `0009-0001-1886-1824`
+     - Affiliation: `Department of Rehabilitation, The Central Hospital of Wuhan, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China`
+   - **Creator 2**：
+     - Family name: `Cao` | Given name: `Jinkui`
+     - Affiliation: `Xiangyang Hospital of Traditional Chinese Medicine, Xiangyang, China`
+   - **Creator 3（Corresponding Author）**：
+     - Family name: `Sheng` | Given name: `Yu`
+     - ORCID: `0009-0003-1624-3760`
+     - Affiliation: `School of Basic Medical Sciences, Chengdu University of Traditional Chinese Medicine, Chengdu, China; Department of Dermatology and Cosmetology, Chongqing Traditional Chinese Medicine Hospital (The First Affiliated Hospital of Chongqing University of Chinese Medicine), Chongqing, China`
+4. **Version（版本号）**：`v1.0.0`
+5. **Publication date**：`2026-11-29`
+6. **Resource type**：`Software`
+7. **License（协议）**：`MIT License`
 7. **Keywords（关键词）**：
    `stroke rehabilitation`, `compensatory movement detection`, `skeleton tracking`, `Kinect v2`, `data leakage`, `STARD 2015`, `TRIPOD+AI`, `external validation`
 8. **Description（简介，直接粘贴）**：
