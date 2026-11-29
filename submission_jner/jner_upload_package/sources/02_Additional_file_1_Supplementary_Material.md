@@ -114,14 +114,62 @@ link-citations: true
 
 %% Table Note Across all 34 sequences combined, pooled NoComp LnFwr_cal IQR is −3.76° to +3.80° (Q95 +19.36°), matching the main amplitude distribution identically. In 7/9 patients, seq[0] began slightly flexed and relaxed slightly backward during NoComp frames, yielding low CAL Q95 values (median +0.39°), whereas subsequent EVAL sequences drifted forward.
 
+%% Table Caption **Supplementary Table S5A.** Deviation D10 same-task single-clip calibration eligibility across all 9 TRSP stroke patients (written to *d10_eligibility.csv* prior to running calibration; locked in commit 43b883b).
+
+| Patient | Task Family | Eligible (≥2 seqs) | CAL Sequence | EVAL Sequences | CAL Post-Baseline NoComp (s) | EVAL Events (TrRot / ShElev / LnFwr) |
+| :--- | :---: | :---: | :--- | :--- | :---: | :---: |
+| P01 | Sd2Sd | Yes (4) | *Rch_Sd2Sd_Bck_L_1* | *L_2; R_1; R_2* | 22.27 | 0 / 0 / 0 |
+| P02 | Sd2Sd | Yes (2) | *Rch_Sd2Sd_Bck_L* | *Rch_Sd2Sd_Bck_R* | 15.73 | 5 / 0 / 0 |
+| P03 | Sd2Sd | Yes (2) | *Rch_Sd2Sd_Bck_L* | *Rch_Sd2Sd_Bck_R* | 16.20 | 0 / 0 / 0 |
+| P04 | Sd2Sd | Yes (2) | *Rch_Sd2Sd_Bck_L* | *Rch_Sd2Sd_Bck_R* | 19.50 | 5 / 0 / 0 |
+| P05 | Sd2Sd | Yes (3) | *Rch_Sd2Sd_Bck_L_1* | *L_2; R_2* | 12.50 | 9 / 0 / 0 |
+| P06 | Sd2Sd | Yes (2) | *Rch_Sd2Sd_Bck_L* | *Rch_Sd2Sd_Bck_R* | 18.93 | 0 / 0 / 0 |
+| P07 | Sd2Sd | No (1) | — | — | — | — |
+| P08 | Sd2Sd | No (1) | — | — | — | — |
+| P09 | Sd2Sd | Yes (2) | *Rch_Sd2Sd_Bck_L_1* | *Rch_Sd2Sd_Bck_L_2* | 5.60 | 2 / 0 / 0 |
+| P01 | Fwr | No (0) | — | — | — | — |
+| P02 | Fwr | Yes (2) | *Rch_Fwr_Bck_L* | *Rch_Fwr_Bck_R* | 10.80 | 0 / 4 / 0 |
+| P03 | Fwr | Yes (2) | *Rch_Fwr_Bck_L* | *Rch_Fwr_Bck_R* | 13.37 | 0 / 6 / 0 |
+| P04 | Fwr | Yes (2) | *Rch_Fwr_Bck_L* | *Rch_Fwr_Bck_R* | 12.43 | 0 / 0 / 0 |
+| P05 | Fwr | No (1) | — | — | — | — |
+| P06 | Fwr | Yes (3) | *Rch_Fwr_Bck_L* | *R; R_2* | 13.90 | 0 / 0 / 0 |
+| P07 | Fwr | Yes (2) | *Rch_Fwr_Bck_L* | *Rch_Fwr_Bck_R_1* | 23.77 | 0 / 0 / 0 |
+| P08 | Fwr | Yes (3) | *Rch_Fwr_Bck_L_1* | *L_2; R* | 19.33 | 0 / 6 / 4 |
+| P09 | Fwr | No (0) | — | — | — | — |
+
+%% Table Caption **Supplementary Table S5B.** Deviation D10 same-task single-clip calibration results (per-patient and pooled; strictly descriptive without Bootstrap CIs because fewer than 5 eligible patients had EVAL events per indicator).
+
+| Analysis & Indicator | Patient / Pool (EVAL ev) | Threshold (C0 / C1-free / C1-floor) | NoComp Alarm% (C0 / C1-free / C1-floor) | FA/min (C0 / C1-free / C1-floor) | Event Det. ≥10f (C0 / C1-free / C1-floor) | Frame F1 (C0 / C1-free / C1-floor) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| D10-Sd2Sd: TrRot | P01 (0) | 9.22° / 2.15° / 9.22° | 11.5% / 40.4% / 11.5% | 4.20 / 4.20 / 4.20 | — | — |
+| D10-Sd2Sd: TrRot | P02 (5) | 9.22° / 5.68° / 9.22° | 0.0% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | 0.000 / 0.000 / 0.000 | 0.000 / 0.016 / 0.000 |
+| D10-Sd2Sd: TrRot | P03 (0) | 9.22° / 10.99° / 10.99° | 2.8% / 2.8% / 2.8% | 3.94 / 3.94 / 3.94 | — | — |
+| D10-Sd2Sd: TrRot | P04 (5) | 9.22° / 17.01° / 17.01° | 0.7% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | 0.400 / 0.000 / 0.000 | 0.469 / 0.000 / 0.000 |
+| D10-Sd2Sd: TrRot | P05 (9) | 9.22° / 23.25° / 23.25° | 52.6% / 13.8% / 13.8% | 17.54 / 6.58 / 6.58 | 0.556 / 0.444 / 0.444 | 0.234 / 0.315 / 0.315 |
+| D10-Sd2Sd: TrRot | P06 (0) | 9.22° / 4.76° / 9.22° | 0.0% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | — | — |
+| D10-Sd2Sd: TrRot | P09 (2) | 9.22° / 4.65° / 9.22° | 0.0% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 |
+| **D10-Sd2Sd: TrRot** | **Pooled (7 elig, 4 pos / 21 ev)** | **9.22° / 5.68° / 9.22°** | **12.3% / 17.6% / 6.6%** | **4.47 / 2.87 / 2.87** | **0.333 / 0.190 / 0.190** | **0.213 / 0.083 / 0.127** |
+| D10-Fwr: ShElev | P02 (4) | 0.038 / 0.042 / 0.042 | 0.0% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 |
+| D10-Fwr: ShElev | P03 (6) | 0.038 / 0.031 / 0.038 | 8.7% / 10.4% / 8.7% | 5.20 / 5.20 / 5.20 | 0.000 / 0.167 / 0.000 | 0.000 / 0.185 / 0.000 |
+| D10-Fwr: ShElev | P04 (0) | 0.038 / 0.001 / 0.038 | 0.0% / 83.2% / 0.0% | 0.00 / 22.50 / 0.00 | — | — |
+| D10-Fwr: ShElev | P06 (0) | 0.038 / 0.010 / 0.038 | 5.6% / 23.1% / 5.6% | 4.36 / 18.55 / 4.36 | — | — |
+| D10-Fwr: ShElev | P07 (0) | 0.038 / 0.282 / 0.282 | 0.0% / 0.0% / 0.0% | 0.00 / 0.00 / 0.00 | — | — |
+| D10-Fwr: ShElev | P08 (6) | 0.038 / 0.214 / 0.214 | 48.4% / 26.1% / 26.1% | 9.49 / 1.58 / 1.58 | 0.833 / 0.500 / 0.500 | 0.258 / 0.218 / 0.218 |
+| **D10-Fwr: ShElev** | **Pooled (6 elig, 3 pos / 16 ev)** | **0.038 / 0.037 / 0.040** | **14.3% / 27.9% / 8.9%** | **4.20 / 10.70 / 2.29** | **0.312 / 0.250 / 0.188** | **0.180 / 0.086 / 0.131** |
+| **D10-Fwr: LnFwr** | **Pooled (6 elig, 1 pos [P08] / 4 ev)** | **9.32° / 0.34° / 9.32°** | **11.1% / 29.2% / 11.1%** | **5.35 / 14.90 / 5.35** | **0.000 / 1.000 / 0.000** | **0.000 / 0.104 / 0.000** |
+
+%% Table Note Pre-specified D10 interpretation rule: 0/4 eligible positive TrRot patients reduced EVAL NoComp alarm time under C1-free Q95 without reducing event detection, so the D9 null result also held under task-matched calibration in the eligible patients. Pooled paired deltas (C1-free − C0 / C1-floor − C0): TrRot ΔNoComp +5.3% / −5.7%, ΔDet −0.143 / −0.143, ΔF1 −0.130 / −0.086; ShElev ΔNoComp +13.6% / −5.4%, ΔDet −0.062 / −0.125, ΔF1 −0.094 / −0.049; LnFwr ΔNoComp +18.0% / 0.0%, ΔDet +1.000 / 0.000, ΔF1 +0.104 / 0.000. Full per-patient LnFwr values are archived in *outputs/tables/d10_same_task_per_patient.csv*.
+
 # Supplementary Note S1: Version-Controlled Lock & Git Timeline Evidence
 
-To support transparent auditing of chronological locking prior to Deviation D9 execution, the following verbatim Git history records are preserved in the public repository:
+To support transparent auditing of chronological locking prior to Deviation D9 and Deviation D10 execution, the following verbatim Git history records are preserved in the public repository:
 
-- **v1.0 Pre-IRDS Lock**: 721707c32861413b937cb464a0d5de683172283c (721707c, 2026-11-28) — locked biomechanical indicators, healthy-only TRSP thresholds, and primary metrics before External Validation 1 (IRDS).
-- **v1.1 Pre-NTU & D5 Lock**: c010045865730b219350b512fa1a6e601e84d663 (c010045, 2026-11-28) — locked NTU 02Kinect+IMU known-groups protocol and Deviation D5 diagnostic metrics before External Validation 2 (NTU).
-- **v1.5 Pre-D9 Lock**: 8e330cdd18d88cb2e04a6149370c45f1def15b92 (8e330cd, 2026-11-29 19:57:30 +08:00) — locked *ANALYSIS_PLAN.md* v1.5 (Deviation D9 protocol and pre-execution label-only TRSP audit table) strictly before creating or executing calibration code.
-- **First Commit Creating D9 Calibration Code & Results (*git log --follow scripts/run_d9_patient_calibration.py*)**: 77abcf1e14227d80a5ac1de7c617a6e4c3ab9e41 (77abcf1, 2026-11-29 20:08:14 +08:00) — strictly post-dates lock commit 8e330cd.
-- **Plan Integrity After Lock (*git diff 8e330cd HEAD -- ANALYSIS_PLAN.md*)**: Empty diff (zero post-lock edits to *ANALYSIS_PLAN.md*).
+- **v1.0 Pre-IRDS Lock**: 721707c32861413b937cb464a0d5de683172283c (721707c, 2026-11-28) — locked biomechanical indicators, healthy-only TRSP thresholds, and primary metrics before IRDS evaluation.
+- **v1.1 Pre-NTU & D5 Lock**: c010045865730b219350b512fa1a6e601e84d663 (c010045, 2026-11-28) — locked NTU 02Kinect+IMU known-groups protocol and Deviation D5 diagnostic metrics before NTU evaluation.
+- **v1.5 Pre-D9 Lock**: 8e330cdd18d88cb2e04a6149370c45f1def15b92 (8e330cd, 2026-11-29 19:57:30 +08:00) — locked *ANALYSIS_PLAN.md* v1.5 (Deviation D9 protocol and pre-execution label-only TRSP audit table) before creating or executing D9 calibration code.
+- **First Commit Creating D9 Calibration Code & Results (*git log --follow scripts/run_d9_patient_calibration.py*)**: 77abcf1e14227d80a5ac1de7c617a6e4c3ab9e41 (77abcf1, 2026-11-29 20:08:14 +08:00) — post-dates lock commit 8e330cd.
+- **v1.6 Pre-D10 Lock**: 43b883b94fd83c712b64ff66eb9e14452af5040f (43b883b, 2026-11-29 21:25:55 +08:00) — append-only addition of Deviation D10 (same-task single-clip calibration sensitivity; 41 insertions, 0 deletions to D9) before creating or executing D10 code.
+- **First Commit Creating D10 Calibration Code & Results (*git log --follow scripts/run_d10_same_task_calibration.py*)**: 90c7d5cbc7aaa9782506560bb19f727a90d3889a (90c7d5c, 2026-11-29 21:28:31 +08:00) — post-dates lock commit 43b883b.
+- **Plan Integrity After Lock (*git diff 43b883b HEAD -- ANALYSIS_PLAN.md*)**: Empty diff (zero post-lock edits to *ANALYSIS_PLAN.md*).
 
 %% References Title Reference

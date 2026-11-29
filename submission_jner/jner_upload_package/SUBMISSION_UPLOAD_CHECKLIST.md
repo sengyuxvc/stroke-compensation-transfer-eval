@@ -18,7 +18,7 @@
 | **Figure 3** | `figures/Figure3.png` | 独立高分辨主图（4350×1590 px，RGB，300 dpi，292 KB）— 健康模拟 vs 卒中自发代偿幅值分布与基线重叠（含 P08 伪影标注） |
 | **Figure 4** | `figures/Figure4.png` | 独立高分辨主图（3932×1296 px，RGB，300 dpi，303 KB）— **【核心新增】** D9 患者个体化与跨患者阈值校准临床工作空间（含 C0 与 C1-free(Q95) 95% CI 及 Q99→Q95→Q90 扫描曲线） |
 | **Figure 5** | `figures/Figure5.png` | 独立高分辨主图（3445×2003 px，RGB，300 dpi，359 KB）— **【核心新增】** 患者校准时长剂量–效应曲线（3 s 至 Full 5.6–23.8 s；含 4 例 ≥15 s 子集及匹配子集 C0 参照线） |
-| **Additional file 1** | `02_Additional_file_1_Supplementary_Material.docx` | 补充材料合集：**4 张内嵌 300 dpi RGB 补充图**（Figure S1: P03/P04 时间序列；Figure S2: 阈值扫描权衡曲线；Figure S3: NTU 已知组别验证；Figure S4: P08 伪影诊断）+ **5 张补充表**（Table S1: ML/DL 超参数；Table S2: 事后机制敏感性与盲法审查；Table S3: IRDS 混合人群内 CV 与泄漏审计；Table S4A: D9 全部策略敏感性与冻结 ST-GCN Only；Table S4B: LnFwr CAL vs EVAL 分位数审计）+ **Supplementary Note S1**（Git 锁版与执行时间线逐字审计证据：`721707c`, `c010045`, `8e330cd`, `77abcf1`） |
+| **Additional file 1** | `02_Additional_file_1_Supplementary_Material.docx` | 补充材料合集：**4 张内嵌 300 dpi RGB 补充图**（Figure S1–S4）+ **8 张补充表**（Table S1–S4B + **Table S5A/S5B：偏离项 D10 同任务校准纳入与逐患者/汇集敏感性**）+ **Supplementary Note S1**（Git 锁版与执行时间线逐字审计证据：`721707c`, `c010045`, `8e330cd`, `77abcf1`, `43b883b`, `90c7d5c`） |
 | **Additional file 2** | `03_Additional_file_2_STARD_2015_Checklist.docx` | STARD 2015 诊断准确性报告规范 30 条完整核对清单（已同步至重构版主稿章节、图表及 D9 锁版信息） |
 | **Additional file 3** | `04_Additional_file_3_TRIPOD_AI_Checklist.docx` | TRIPOD+AI（2024）27 条完整核对清单（已同步至重构版主稿及第 15 条患者阈值再校准条目） |
 

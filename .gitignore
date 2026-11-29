@@ -6,3 +6,5 @@ outputs/checkpoints/
 
 # Local prose-edit backup
 _backup_before_prose_edit/
+_working/
+~.docx
